@@ -78,7 +78,8 @@ Limits:
 - wrappers, aliases, interpreters, nested processes, and unusual shell constructs may evade detection;
 - default work is primarily semantic-only;
 - R2 had more observed friction than R1, mostly from fresh-workspace and plan-serialization issues rather than the C13 guidance itself;
-- no general proof of faster, safer, or higher-quality delivery versus plain Pi exists.
+- no general proof of faster, safer, or higher-quality delivery versus plain Pi exists;
+- early Pbis2 tasks provide a small, bounded signal that retrieval, scope gates, and explicit promotion are active in real work, but the sample is too thin for a release-performance claim.
 
 ## Release definition proposal
 

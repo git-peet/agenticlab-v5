@@ -46,6 +46,7 @@ productivity, safety superiority, or stable release readiness.
 - Workspace-owned project scope, overview, policy, knowledge, pending candidates, and logs are
   preserved through payload refresh.
 - Metrics and evaluation are external to the payload and content-free.
+- Early Pbis2 work gives limited evidence that retrieval, gate enforcement, and explicit promotion are active during real delivery tasks; it does not establish a measurable productivity or safety advantage.
 
 ## What it cannot claim
 

@@ -3832,3 +3832,12 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 1058 s, 129 tool calls, 4 retrieval calls (3 applicable, 1 no_match), 12.6M tokens, $0.1204, `deepseek-v4.1-flash`, gate blocks 11 total (5 action-scope, 5 knowledge-shell, 1 sensitive-path), none task-breaking.
 - **Deviations:** e2e backend start had to use equivalent `uv run --frozen python -m uvicorn app.main:app --port 8100` after the approved `.venv` path was blocked; disposable e2e DB seeded explicitly; lab DB intentionally left unmigrated.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-088 — Early mechanism signal recorded in RC docs
+
+- **Recorded:** 2026-11-28T23:20:38+01:00
+- **Type:** Release-document interpretation update
+- **Status:** Added to `RELEASE-CANDIDATE-001.md`, `RELEASE.md`, and C14; no release state change.
+- **Finding:** early Pbis2 work shows AgenticLab-specific mechanisms operating in real delivery: scoped retrieval with applicable results, action-scope gate enforcement without task breakage, and explicit promotion of a source-backed candidate. This is mechanism activation, not product-level benefit.
+- **Boundary:** no clean payload or runtime change; no release tag or publication authorized.

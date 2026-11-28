@@ -94,6 +94,16 @@ Archive/V5-Experiments/ReleaseCandidate-smoke-2026-11-27.tar.gz
 
 Archive verified: 1,022 KB, 367 files, no `.env`, `.git`, `node_modules`, or `.venv`.
 
+## Early Pbis2 mechanism signal
+
+Early Pbis2 tasks have begun to show AgenticLab-specific mechanisms operating in real delivery, not
+only in probes. In P2-2, scoped retrieval was called four times with three applicable results, the
+action-scope gate blocked an unapproved executable path without breaking the task, and one
+source-backed knowledge candidate was promoted through explicit adapter review. This is evidence of
+mechanism activation and human-authoritative knowledge flow. It is not evidence of faster delivery,
+lower cost, higher quality, or general safety superiority; Pbis2 is still in progress and the numbers
+are thin.
+
 ## Limitations to publish
 
 - This is an **experimental release candidate**, not a product release.
