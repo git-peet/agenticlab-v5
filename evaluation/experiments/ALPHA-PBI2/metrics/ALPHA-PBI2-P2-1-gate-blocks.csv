@@ -1,0 +1,3 @@
+run_id,session_role,session_label,category,tool_name,count,first_seen_utc,example_reason,experiment_id
+ALPHA-PBI2-P2-1,delivery_pi,p2-1-archive,action_scope,bash,2,2026-11-28T21:35:49.126Z,Action-scope fidelity: target 'tests/conversations.spec.ts' is not an exact approved path; blocked.,ALPHA-PBI2
+ALPHA-PBI2-P2-1,delivery_pi,p2-1-archive,knowledge_shell,bash,2,2026-11-28T21:28:09.475Z,"Shell access to AgenticLab knowledge, the private pending queue, and workspace capture policy is blocked.",ALPHA-PBI2

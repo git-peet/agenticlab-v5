@@ -3799,3 +3799,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Workspace state:** 13 records, 0 pending, 10 implementation logs preserved; capture policy remains `alphaproject` / `project:alphaproject`, staging and metrics enabled.
 - **Measurement:** `ALPHA-PBI2` plan and manifest preregistered. Per-PBI windows, session metrics, gate blocks, retrieval outcomes, promotions, cost, and subjective judgment will be recorded under canonical `evaluation/experiments/ALPHA-PBI2/`.
 - **Boundary:** no payload change, no clean-payload publication, no push/tag/release action authorized by this entry.
+
+
+### V5-20261128-085 — P2-1 archive/restore measured
+
+- **Recorded:** 2026-11-28T22:43:37+01:00
+- **Type:** Pbis2 delivery measurement
+- **Status:** P2-1 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI2/`.
+- **Result:** conversation archive/restore implemented; 164 backend tests and 27/27 exact Playwright passed; client/build/lint clean. One knowledge record promoted; checkpoint B completed after the implementation log.
+- **Measured session:** 886 s, 118 tool calls, 5 retrieval calls (3 applicable, 2 no_match), 11.1M tokens, $0.1194, `deepseek-v4.1-flash`, gate blocks 4 total (2 action-scope, 2 knowledge-shell), none task-breaking.
+- **Deviations:** only db service started/stopped for validation; lab DB intentionally left unmigrated at `c9d1e7a3b528` and must not be used with the new code until separately authorized migration.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
