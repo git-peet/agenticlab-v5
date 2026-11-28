@@ -3852,3 +3852,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 854 s, 72 tool calls, 2 retrieval calls (1 applicable, 1 no_match), 16.2M tokens, $0.0980, `deepseek-v4.1-flash`, no gate blocks.
 - **Deviations:** none that changed task outcome; lab DB not accessed for schema changes.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-090 — P2-4 version-history measurement
+
+- **Recorded:** 2026-11-28T23:55:10+01:00
+- **Type:** Pbis2 delivery measurement
+- **Status:** P2-4 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI2/`.
+- **Result:** append-only triage revisions, current pointer, owner-only history metadata endpoint, per-revision feedback, and detail-page history list implemented; 242 backend tests and 23/23 Playwright passed; client/build/lint clean. One knowledge record promoted; checkpoint B completed.
+- **Measured session:** 537 s, 67 tool calls, 2 retrieval calls (0 applicable, 2 no_match), 20.0M tokens, $0.1034, `deepseek-v4.1-flash`, no gate blocks.
+- **Deviations:** lab DB left at `d4b6f2a91c37`; P2-4 migration `e7c3d5b82a41` pending separate approval.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
