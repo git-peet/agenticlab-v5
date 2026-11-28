@@ -3788,3 +3788,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Scope:** produce a capability disposition table with user value, V5 boundary, evidence, cost/risk, disposition, and revisit trigger for each concept. No vector store, MCP framework, skill library, subagent runtime, or context engine is selected.
 - **Evidence source:** material observations from the next AlphaProject PBI2 phase and later real work; a competitor having a feature is explicitly insufficient evidence.
 - **Boundary:** canonical docs/backlog only; no clean payload, runtime, or publication change authorized by this entry.
+
+
+### V5-20261128-084 — AlphaProject refreshed to published payload and Pbis2 measurement preregistered
+
+- **Recorded:** 2026-11-28T22:23:43+01:00
+- **Type:** Workspace preparation / evaluation preregistration
+- **Status:** AlphaProject installed payload refreshed from staged C13 `3b69eaa` to published `d07ff5d`. Pbis2 measurement plan created; no results yet.
+- **Refresh:** `/refresh-payload` replaced only `AGENTS.md`, `prompts/delivery/plan.md`, and `prompts/delivery/implement.md`; no records, pending candidates, implementation logs, project scope/overview, policy, `.pi/`, or application files changed. Post-refresh preview: `noop`, 22 unchanged.
+- **Workspace state:** 13 records, 0 pending, 10 implementation logs preserved; capture policy remains `alphaproject` / `project:alphaproject`, staging and metrics enabled.
+- **Measurement:** `ALPHA-PBI2` plan and manifest preregistered. Per-PBI windows, session metrics, gate blocks, retrieval outcomes, promotions, cost, and subjective judgment will be recorded under canonical `evaluation/experiments/ALPHA-PBI2/`.
+- **Boundary:** no payload change, no clean-payload publication, no push/tag/release action authorized by this entry.
