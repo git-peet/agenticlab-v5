@@ -3841,3 +3841,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Status:** Added to `RELEASE-CANDIDATE-001.md`, `RELEASE.md`, and C14; no release state change.
 - **Finding:** early Pbis2 work shows AgenticLab-specific mechanisms operating in real delivery: scoped retrieval with applicable results, action-scope gate enforcement without task breakage, and explicit promotion of a source-backed candidate. This is mechanism activation, not product-level benefit.
 - **Boundary:** no clean payload or runtime change; no release tag or publication authorized.
+
+
+### V5-20261128-089 — P2-3 import measurement
+
+- **Recorded:** 2026-11-28T23:43:58+01:00
+- **Type:** Pbis2 delivery measurement
+- **Status:** P2-3 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI2/`.
+- **Result:** validated JSON import with idempotency, identity-field rejection, size/schema limits, and upload UI implemented; 225 backend tests and 22/22 Playwright passed; client/build/lint clean. One knowledge record promoted; checkpoint B completed.
+- **Measured session:** 854 s, 72 tool calls, 2 retrieval calls (1 applicable, 1 no_match), 16.2M tokens, $0.0980, `deepseek-v4.1-flash`, no gate blocks.
+- **Deviations:** none that changed task outcome; lab DB not accessed for schema changes.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
