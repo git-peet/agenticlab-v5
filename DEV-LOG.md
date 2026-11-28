@@ -3777,3 +3777,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Content:** release label, payload revision `d07ff5d`, included capabilities, explicit claims and non-claims, host assumptions, install/use flow, and validation evidence.
 - **Decision rule:** the current state is an experimental release candidate. Sustained real use, repeated concrete failure, or a bounded improvement with a new comparison should be required before changing the state.
 - **Boundary:** documentation only; no payload change and no push/tag/publication authorized by this entry.
+
+
+### V5-20261127-083 — C15 capability frontier framed
+
+- **Recorded:** 2026-11-28T22:18:17+01:00
+- **Type:** Backlog framing / capability review candidate
+- **Status:** C15 added as a framed candidate; no implementation selected or authorized.
+- **Rationale:** V5 now has a stable experimental baseline, but mainstream agentic systems offer skills, richer memory/RAG, MCP/tool protocols, subagents, context policy, and routing features. These should be reviewed against real evidence rather than feature parity.
+- **Scope:** produce a capability disposition table with user value, V5 boundary, evidence, cost/risk, disposition, and revisit trigger for each concept. No vector store, MCP framework, skill library, subagent runtime, or context engine is selected.
+- **Evidence source:** material observations from the next AlphaProject PBI2 phase and later real work; a competitor having a feature is explicitly insufficient evidence.
+- **Boundary:** canonical docs/backlog only; no clean payload, runtime, or publication change authorized by this entry.
