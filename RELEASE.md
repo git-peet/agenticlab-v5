@@ -2,7 +2,7 @@
 
 **Release label:** `V5.2-RC1 — experimental`
 **Date:** 2026-11-27
-**Payload revision:** `d07ff5d`
+**Payload revision:** `c8c00c0`
 **Status:** Experimental release candidate. Not a stable product release.
 
 ## What this is
@@ -77,6 +77,11 @@ productivity, safety superiority, or stable release readiness.
    state and stops on divergence.
 
 ## Validation evidence
+
+The fresh release-candidate smoke was run on payload `d07ff5d`. The final prompt-only revision
+`c8c00c0` removes internal telemetry from project-facing reports and was revalidated with the static
+acceptance suite. No behavioral change was introduced by that revision.
+
 
 - Release acceptance suite: `AgenticLab-tools/release/acceptance.mjs`
   - 15 release checks passed;

@@ -22,7 +22,7 @@ Without a bounded release candidate:
 
 ## Current state being released
 
-Published payload: `d07ff5d`.
+Published payload: `c8c00c0`.
 
 ### Durable principles already present
 

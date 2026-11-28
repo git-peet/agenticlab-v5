@@ -3810,3 +3810,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 886 s, 118 tool calls, 5 retrieval calls (3 applicable, 2 no_match), 11.1M tokens, $0.1194, `deepseek-v4.1-flash`, gate blocks 4 total (2 action-scope, 2 knowledge-shell), none task-breaking.
 - **Deviations:** only db service started/stopped for validation; lab DB intentionally left unmigrated at `c9d1e7a3b528` and must not be used with the new code until separately authorized migration.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-086 — Internal telemetry removed from project output
+
+- **Recorded:** 2026-11-28T22:50:35+01:00
+- **Type:** Prompt-only payload correction / release sync
+- **Status:** clean payload revision `c8c00c0`; no runtime behavior change.
+- **Finding:** P2-1 completion output included AgenticLab internal telemetry (context-selection events, pending-queue inspections, triage/stage/promotion adapter counts). Those are workspace-local evaluation signals, not project metrics. Their presence came from the completion-report prompt and the plan output template.
+- **Fix:** removed the Metrics bullet from `prompts/delivery/implement.md`, removed the planning-session metrics sentence from `prompts/delivery/plan.md`, and stated that telemetry remains in `.pi/metrics/` and must not appear in project-facing plans, logs, or reports. User-visible knowledge disposition remains required.
+- **Sync:** current-state docs updated from `d07ff5d` to `c8c00c0`; the original RC evidence remains explicitly tied to `d07ff5d`, with a post-report note for the prompt-only revision.
+- **Boundary:** no adapter/runtime change; no publication or push authorized by this entry.

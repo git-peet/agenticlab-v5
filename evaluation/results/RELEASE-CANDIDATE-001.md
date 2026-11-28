@@ -125,3 +125,7 @@ Not allowed:
 ## Next safe action
 
 Prepare release-facing documentation from the capability matrix and this result. Any actual publication, tag, or release announcement requires separate explicit approval.
+
+## Post-report prompt-only revision
+
+A later prompt-only revision, `c8c00c0`, removed internal telemetry from project-facing reports. It does not change the behavioral evidence above. The static acceptance suite was re-run against `c8c00c0` and passed; the fresh smoke remains evidence for `d07ff5d`.
