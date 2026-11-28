@@ -3821,3 +3821,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Fix:** removed the Metrics bullet from `prompts/delivery/implement.md`, removed the planning-session metrics sentence from `prompts/delivery/plan.md`, and stated that telemetry remains in `.pi/metrics/` and must not appear in project-facing plans, logs, or reports. User-visible knowledge disposition remains required.
 - **Sync:** current-state docs updated from `d07ff5d` to `c8c00c0`; the original RC evidence remains explicitly tied to `d07ff5d`, with a post-report note for the prompt-only revision.
 - **Boundary:** no adapter/runtime change; no publication or push authorized by this entry.
+
+
+### V5-20261128-087 — P2-2 tags/filter measurement
+
+- **Recorded:** 2026-11-28T23:14:16+01:00
+- **Type:** Pbis2 delivery measurement
+- **Status:** P2-2 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI2/`.
+- **Result:** owner-scoped normalized tags and AND filtering implemented; 202 backend tests and 19/19 Playwright passed; client/build/lint clean. One knowledge record promoted; checkpoint B completed.
+- **Measured session:** 1058 s, 129 tool calls, 4 retrieval calls (3 applicable, 1 no_match), 12.6M tokens, $0.1204, `deepseek-v4.1-flash`, gate blocks 11 total (5 action-scope, 5 knowledge-shell, 1 sensitive-path), none task-breaking.
+- **Deviations:** e2e backend start had to use equivalent `uv run --frozen python -m uvicorn app.main:app --port 8100` after the approved `.venv` path was blocked; disposable e2e DB seeded explicitly; lab DB intentionally left unmigrated.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
