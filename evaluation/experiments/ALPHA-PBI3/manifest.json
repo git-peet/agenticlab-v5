@@ -1,0 +1,33 @@
+{
+  "experiment": "ALPHA-PBI3",
+  "title": "Ad-hoc AlphaProject delivery measurement",
+  "status": "preregistered",
+  "dates": { "started": "2026-11-29" },
+  "workspace": {
+    "path": "/home/peet/Projects/AlphaProject",
+    "repository": "https://github.com/git-peet/alphaproject",
+    "head_at_start": "72f2b58"
+  },
+  "payload": {
+    "repository": "https://github.com/git-peet/clean-payload",
+    "revision": "c8c00c0",
+    "installed_by": "existing workspace payload"
+  },
+  "model_phase": {
+    "model": "deepseek-v4.1-flash",
+    "cost_comparable": true
+  },
+  "pbis": ["P3-1"],
+  "questions": [
+    "gate friction and correctness",
+    "retrieval activation and applicability",
+    "knowledge promotion quality",
+    "tool/token/cost profile"
+  ],
+  "non_goals": [
+    "payload changes",
+    "controlled benefit proof",
+    "AgenticLab telemetry in product UI",
+    "live provider integration"
+  ]
+}

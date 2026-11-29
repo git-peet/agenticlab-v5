@@ -3917,3 +3917,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Acceptance:** final run against payload `c8c00c0` passed 15/15 checks and 66/66 external AgenticLab-tools tests.
 - **Rationale:** Pbis2 confirmed mechanism activation across seven real tasks but did not establish causal productivity, quality, or safety benefit. Stable promotion requires a bounded comparison or separate explicit release decision.
 - **Boundary:** no clean payload change, no tag, no publication, no announcement.
+
+
+### V5-20261128-096 — P3-1 dashboard measurement
+
+- **Recorded:** 2026-11-29T10:33:54+01:00
+- **Type:** Ad-hoc delivery measurement
+- **Status:** P3-1 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI3/`.
+- **Result:** owner-scoped content-free dashboard summary endpoint and dashboard count cards implemented; 294 backend tests and 26/26 e2e on rerun; client/build/lint clean. One knowledge record promoted; checkpoint B completed.
+- **Measured session:** 494 s, 52 tool calls, 2 retrieval calls (0 applicable, 2 no_match), 31.1M tokens, $0.2020, `deepseek-v4.1-flash`, no gate blocks.
+- **Deviations:** no schema change and no lab-DB migration; live backend health 200 and OpenAPI registers `/api/v1/dashboard/summary`; final browser confirmation left to the user.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
