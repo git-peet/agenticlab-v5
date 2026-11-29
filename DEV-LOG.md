@@ -3874,3 +3874,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 736 s, 75 tool calls, 2 retrieval calls (1 applicable, 1 no_match), 28.9M tokens, $0.1820, `deepseek-v4.1-flash`, 2 action-scope gate blocks, none task-breaking.
 - **Deviations:** exact e2e command gave 32/36 from four pre-existing admin user-management failures, reproduced without the new card; narrowed validation used instead. Lab DB left at `d4b6f2a91c37`; migrations `e7c3d5b82a41` and `f04b7d3a91e2` pending separate approval.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-092 — P2-6 audit measurement
+
+- **Recorded:** 2026-11-29T09:31:31+01:00
+- **Type:** Pbis2 delivery measurement
+- **Status:** P2-6 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI2/`.
+- **Result:** content-free post-commit audit events, superuser-only filtered endpoint, and admin audit view implemented; 277 backend tests passed; narrowed e2e 2/2 audit plus 23/23 conversations passed; client/build/lint clean. One knowledge record promoted; checkpoint B completed.
+- **Measured session:** 682 s, 80 tool calls, 2 retrieval calls (1 applicable, 1 no_match), 37.9M tokens, $0.1628, `deepseek-v4.1-flash`, no gate blocks.
+- **Deviations:** exact e2e command gave 32 passed/5 failed from four known admin user-management failures plus one known login page-load stall; narrowed validation used after proving the new audit test passed. Lab DB left at `d4b6f2a91c37`; migrations `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` pending separate approval.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
