@@ -1,0 +1,11 @@
+run_id,session_role,session_label,tool_name,paired_calls,roundtrip_sum_seconds,median_seconds,p90_seconds,max_seconds,definition,experiment_id
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,bash,27,192.03,3.585,23.273,47.541,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,edit,7,33.15,4.947,7.705,7.705,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,listPendingKnowledgeCandidates,2,5.81,1.900,3.908,3.908,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,promoteKnowledgeCandidate,1,9.31,9.312,9.312,9.312,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,read,4,10.78,2.503,3.259,3.259,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,readKnowledgeRecords,3,37.57,16.832,16.832,16.832,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,recordContextSelectionMetric,2,31.79,2.801,28.985,28.985,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,stageKnowledgeCandidates,1,2.20,2.204,2.204,2.204,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,triageKnowledgeCandidates,1,7.20,7.197,7.197,7.197,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-7,delivery_pi,p2-7-account-export,write,5,95.10,21.882,28.194,28.194,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2

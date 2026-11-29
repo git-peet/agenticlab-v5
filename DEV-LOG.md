@@ -3885,3 +3885,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 682 s, 80 tool calls, 2 retrieval calls (1 applicable, 1 no_match), 37.9M tokens, $0.1628, `deepseek-v4.1-flash`, no gate blocks.
 - **Deviations:** exact e2e command gave 32 passed/5 failed from four known admin user-management failures plus one known login page-load stall; narrowed validation used after proving the new audit test passed. Lab DB left at `d4b6f2a91c37`; migrations `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` pending separate approval.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-093 — Pbis2 closeout and C15 evidence refresh
+
+- **Recorded:** 2026-11-29T09:41:16+01:00
+- **Type:** Delivery-phase consolidation
+- **Status:** Pbis2 complete; results consolidated in `evaluation/results/ALPHA-PBI2.md`.
+- **Result:** seven bounded PBIs delivered on the frozen RC payload. Aggregate session: 5222 s, 594 tool calls, 20 retrieval calls (11 applicable), 154.4M tokens, $0.9012, 17 gate blocks, none task-breaking. Seven knowledge records promoted through explicit review; no payload change.
+- **C15:** preliminary dispositions recorded as parked/no-new-candidate. Evidence supports mechanism activation but not capability-frontier expansion; observed friction was mostly command specification, disposable-environment hygiene, pre-existing e2e failures, and lab-DB migration backlog.
+- **Environment:** lab DB remains at `d4b6f2a91c37`; migrations `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` pending. Final code not yet validated at its own DB head in localhost.
+- **Boundary:** no payload change, no release-state change, no publication, no push authorized by this entry.

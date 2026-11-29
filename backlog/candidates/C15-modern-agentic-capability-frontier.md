@@ -84,6 +84,27 @@ Produce a compact review with dispositions:
 | Context policy | promote / parked / reject | ... |
 | Routing | promote / parked / reject | ... |
 
+### Pbis2 evidence refresh — 2026-11-29
+
+Pbis2 is complete. The following dispositions are preliminary observations from seven real
+delivery tasks, not implementation authority. See
+[`../../evaluation/results/ALPHA-PBI2.md`](../../evaluation/results/ALPHA-PBI2.md).
+
+| Capability | Pbis2 disposition | Evidence / reason |
+|---|---|---|
+| Packaged skills / procedures | parked | Prompts and project-local records handled the work; no repeated procedure rediscovery was observed. |
+| Memory / RAG | parked, positive bounded signal | 20 retrieval calls, 11 applicable; useful in five PBIs; no complete scoped miss for a named relevant record; C13 query shaping showed no gain. |
+| MCP / external tools | parked | All tasks were completed with native and local tools; no stable external tool boundary was needed. |
+| Subagents / orchestration | parked | No evidence that independent judgment or parallelism materially improved delivery; adapter/user gates remained authoritative. |
+| Context policy | parked | Token use rose from 11.1M to 37.9M before dropping to 27.8M, but no measured context waste or selector benefit was demonstrated. |
+| Routing | parked | No costly mode confusion was observed; `/plan` then `/implement` discipline held across all seven PBIs. |
+| Persistent decision reuse / caching | no new candidate | Existing knowledge records performed this role; seven promotions were explicit and deduplication worked. |
+| Runtime capability negotiation | parked | Only one host/adapter is in scope; no second-adapter requirement appeared. |
+
+Observed friction was mainly under-specified approved commands, disposable-environment hygiene,
+pre-existing e2e failures, and a lab-DB migration backlog. Those are workflow and environment
+issues, not evidence for new agent capabilities.
+
 Only capabilities with a concrete V5-native problem and bounded evaluation should become new candidates.
 
 ## Risks and costs
@@ -99,4 +120,4 @@ This candidate is now framed because V5 has a stable experimental baseline and m
 
 ## Next safe action
 
-No implementation is authorized. The next safe action is to collect observations during AlphaProject PBIs2 work: repeated procedures, retrieval misses, external-tool needs, context waste, and mode confusion. Then produce the disposition table before proposing any implementation slice.
+No implementation is authorized. Pbis2 observations have been collected and the preliminary disposition table above is now evidence-backed. Revisit only when the original comparison-frame triggers appear in later real work; do not turn a thin positive signal into an implementation slice.
