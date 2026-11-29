@@ -1,8 +1,8 @@
 # V52-C15 — Modern agentic capability frontier
 
-**Status:** `framed` — capability review candidate; no implementation selected.
+**Status:** `reviewed` — Pbis2 evidence reviewed; no implementation selected.
 
-**Implementation readiness:** **Not ready for implementation.** This record exists to revisit modern agentic capabilities after V5 has a stable experimental baseline. It prevents “feature parity” from becoming implementation authority.
+**Implementation readiness:** **Reviewed and parked.** The Pbis2 evidence refresh produced preliminary dispositions with no capability slice selected. This record prevents “feature parity” from becoming implementation authority.
 
 **Parent:** [`../README.md`](../README.md) · [`../../V5.2-roadmap.md`](../../V5.2-roadmap.md) · related: [C03 context engineering](C03-context-engineering.md), [C06 procedures](C06-procedures-routines.md), [C07 specialists](C07-specialists-coordination.md), [C08 runtime/adapters](C08-runtime-adapters.md), [C10 reuse](C10-bounded-reuse.md), [C12 Codemode](C12-codemode-orchestration.md)
 

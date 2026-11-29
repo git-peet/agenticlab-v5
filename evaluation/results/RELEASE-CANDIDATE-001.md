@@ -94,15 +94,19 @@ Archive/V5-Experiments/ReleaseCandidate-smoke-2026-11-27.tar.gz
 
 Archive verified: 1,022 KB, 367 files, no `.env`, `.git`, `node_modules`, or `.venv`.
 
-## Early Pbis2 mechanism signal
+## Pbis2 mechanism signal
 
-Early Pbis2 tasks have begun to show AgenticLab-specific mechanisms operating in real delivery, not
-only in probes. In P2-2, scoped retrieval was called four times with three applicable results, the
-action-scope gate blocked an unapproved executable path without breaking the task, and one
-source-backed knowledge candidate was promoted through explicit adapter review. This is evidence of
-mechanism activation and human-authoritative knowledge flow. It is not evidence of faster delivery,
-lower cost, higher quality, or general safety superiority; Pbis2 is still in progress and the numbers
-are thin.
+Pbis2 completed seven real delivery tasks on the frozen payload. Across those tasks the agent made
+594 tool calls and 20 scoped retrieval calls, 11 of them applicable; 17 gate blocks occurred (9
+action-scope, 7 knowledge-shell, 1 sensitive-path) with no task-breaking block. One source-backed
+knowledge candidate was promoted per task through explicit adapter review, and deduplication
+prevented re-proposing covered records. Full evidence is in
+[`ALPHA-PBI2.md`](ALPHA-PBI2.md).
+
+This is evidence of mechanism activation and human-authoritative knowledge flow in ordinary work. It
+is not evidence of faster delivery, lower cost, higher quality, or general safety superiority. The
+post-phase localhost check exposed the expected migration backlog; after explicit authorization the
+lab DB reached `a5f9c2d7b143` and the user confirmed triage worked.
 
 ## Limitations to publish
 
@@ -134,8 +138,9 @@ Not allowed:
 
 ## Next safe action
 
-Prepare release-facing documentation from the capability matrix and this result. Any actual publication, tag, or release announcement requires separate explicit approval.
+Closeout documentation is complete and the acceptance suite is the final local gate. Any actual
+publication, tag, or release announcement requires separate explicit approval.
 
 ## Post-report prompt-only revision
 
-A later prompt-only revision, `c8c00c0`, removed internal telemetry from project-facing reports. It does not change the behavioral evidence above. The static acceptance suite was re-run against `c8c00c0` and passed; the fresh smoke remains evidence for `d07ff5d`.
+A later prompt-only revision, `c8c00c0`, removed internal telemetry from project-facing reports. It does not change the behavioral evidence above. The static acceptance suite was re-run against `c8c00c0` and passed; the fresh smoke remains evidence for `d07ff5d`. After Pbis2 closeout the suite was re-run again on 2026-11-29: 15 checks passed and external AgenticLab-tools suites were 66/66 passing.

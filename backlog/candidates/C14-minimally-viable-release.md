@@ -1,8 +1,8 @@
 # V52-C14 — Minimally viable, governance-safe V5 release
 
-**Status:** `candidate` — release-readiness framing, not an approved implementation scope.
+**Status:** `complete` — RC1 release-readiness package delivered; rating is Ready with limitations.
 
-**Implementation readiness:** **Product/release planning candidate.** The current clean payload is an experimental working baseline with coherent governance principles and narrow deterministic enforcement. It is not yet a releasable V5 product. This candidate defines the smallest release path without adding new governance machinery.
+**Implementation readiness:** **Complete for the experimental RC boundary.** The clean payload is an experimental working baseline with coherent governance principles and narrow deterministic enforcement. It is not a stable product release. This record defined the smallest release path without adding new governance machinery.
 
 **Parent:** [`../README.md`](../README.md) · [`../../V5.2-roadmap.md`](../../V5.2-roadmap.md) · related: [C04 governance](C04-governance-safety.md), [C11 bootstrap](C11-bootstrap-and-scope.md), [C13 retrieval calibration](C13-bounded-knowledge-query-shaping.md)
 
@@ -174,6 +174,14 @@ If these fail, the result is a specific release-blocker list, not a new governan
 
 Create this candidate because the current system has a coherent experimental baseline but no release boundary. Revisit for implementation only after explicit approval of a bounded release-readiness scope.
 
+## Outcome — 2026-11-29
+
+The release-readiness package is complete: synchronized docs, capability matrix, acceptance suite,
+fresh smoke, and R1/R2/Pbis2 delivery evidence. The rating remains **Ready with limitations** for
+an experimental release candidate. Pbis2 confirmed mechanism activation but did not establish causal
+delivery benefit, so no stable release claim is made.
+
 ## Next safe action
 
-No implementation is authorized by this candidate. The next safe action is to approve a small release-readiness package: docs sync, capability matrix, acceptance suite, and one fresh smoke run. No payload mechanism changes should be included.
+No implementation is authorized by this candidate. Publication, tagging, or announcement of RC1
+requires separate explicit approval. Revisit only if new evidence changes the release boundary.

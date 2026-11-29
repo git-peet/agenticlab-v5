@@ -3906,3 +3906,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Finding:** a post-phase localhost triage attempt failed with `UndefinedTable: triage_revision`, confirming the deferred P2-4 through P2-6 migrations. After explicit authorization, `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` were applied; backend health and the exact failing query shape succeeded, and the user confirmed the UI action was fixed. Browser CORS text was secondary to the unhandled 500.
 - **Docs:** corrected the Pbis2 closeout, evaluation results, and C15 friction note.
 - **Boundary:** no payload change, no release-state change, no publication.
+
+
+### V5-20261128-095 — V5.2 RC closeout
+
+- **Recorded:** 2026-11-29T10:10:24+01:00
+- **Type:** Release closeout
+- **Status:** RC1 remains experimental with rating Ready with limitations; no stable promotion.
+- **Docs:** linked Pbis2 phase evidence into `RELEASE.md`, `RELEASE-CANDIDATE-001.md`, and `V5.2-STATUS.md`; marked C14 complete and C15 reviewed/parked.
+- **Acceptance:** final run against payload `c8c00c0` passed 15/15 checks and 66/66 external AgenticLab-tools tests.
+- **Rationale:** Pbis2 confirmed mechanism activation across seven real tasks but did not establish causal productivity, quality, or safety benefit. Stable promotion requires a bounded comparison or separate explicit release decision.
+- **Boundary:** no clean payload change, no tag, no publication, no announcement.

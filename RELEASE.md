@@ -46,7 +46,7 @@ productivity, safety superiority, or stable release readiness.
 - Workspace-owned project scope, overview, policy, knowledge, pending candidates, and logs are
   preserved through payload refresh.
 - Metrics and evaluation are external to the payload and content-free.
-- Early Pbis2 work gives limited evidence that retrieval, gate enforcement, and explicit promotion are active during real delivery tasks; it does not establish a measurable productivity or safety advantage.
+- Pbis2 completed seven real delivery tasks on the frozen payload: scoped retrieval, gate enforcement, explicit knowledge promotion, and checkpoint discipline were active throughout. No causal productivity, quality, or safety advantage was established.
 
 ## What it cannot claim
 
@@ -81,7 +81,9 @@ productivity, safety superiority, or stable release readiness.
 
 The fresh release-candidate smoke was run on payload `d07ff5d`. The final prompt-only revision
 `c8c00c0` removes internal telemetry from project-facing reports and was revalidated with the static
-acceptance suite. No behavioral change was introduced by that revision.
+acceptance suite. No behavioral change was introduced by that revision. After Pbis2 closeout, the
+acceptance suite was re-run against `c8c00c0` on 2026-11-29: **15 checks passed** and external
+AgenticLab-tools suites were **66/66 passing**.
 
 
 - Release acceptance suite: `AgenticLab-tools/release/acceptance.mjs`
@@ -96,12 +98,16 @@ acceptance suite. No behavioral change was introduced by that revision.
 - Capability matrix: [`evaluation/RELEASE-CAPABILITY-MATRIX.md`](evaluation/RELEASE-CAPABILITY-MATRIX.md)
 - R1 and R2 delivery evidence: [`evaluation/results/ALPHA-DELIVERY-R1.md`](evaluation/results/ALPHA-DELIVERY-R1.md),
   [`evaluation/results/ALPHA-DELIVERY-R2.md`](evaluation/results/ALPHA-DELIVERY-R2.md)
+- Pbis2 phase result: [`evaluation/results/ALPHA-PBI2.md`](evaluation/results/ALPHA-PBI2.md)
+  - seven features delivered on payload `c8c00c0`; 5222 s, 594 tool calls, 20 retrieval calls, 17 gate blocks, no task-breaking block;
+  - seven knowledge promotions, all explicit; final localhost triage verified after separately authorized migration to `a5f9c2d7b143`.
 
 ## Release decision
 
 This repository labels the current state **experimental release candidate**. Publication, tagging,
 or an external announcement requires separate explicit approval.
 
-The next evidence that should change this state is sustained real use, a repeated concrete failure,
-or a clearly bounded improvement with a new comparison. Mechanism work without that evidence is
-not justified by RC1.
+Pbis2 provided sustained real use and confirmed mechanism activation, but it did not produce a
+clearly bounded improvement comparison or a task-breaking failure. The RC label therefore remains.
+Stable promotion would require a comparison that shows measurable benefit, or a separate explicit
+release decision. Mechanism work without that evidence is not justified by RC1.
