@@ -3896,3 +3896,13 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **C15:** preliminary dispositions recorded as parked/no-new-candidate. Evidence supports mechanism activation but not capability-frontier expansion; observed friction was mostly command specification, disposable-environment hygiene, pre-existing e2e failures, and lab-DB migration backlog.
 - **Environment:** lab DB remains at `d4b6f2a91c37`; migrations `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` pending. Final code not yet validated at its own DB head in localhost.
 - **Boundary:** no payload change, no release-state change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-094 — Final Pbis2 lab refresh
+
+- **Recorded:** 2026-11-29T10:00:00+01:00
+- **Type:** Environment verification
+- **Status:** Lab DB migrated to the final Pbis2 code head; localhost triage confirmed working by the user.
+- **Finding:** a post-phase localhost triage attempt failed with `UndefinedTable: triage_revision`, confirming the deferred P2-4 through P2-6 migrations. After explicit authorization, `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` were applied; backend health and the exact failing query shape succeeded, and the user confirmed the UI action was fixed. Browser CORS text was secondary to the unhandled 500.
+- **Docs:** corrected the Pbis2 closeout, evaluation results, and C15 friction note.
+- **Boundary:** no payload change, no release-state change, no publication.

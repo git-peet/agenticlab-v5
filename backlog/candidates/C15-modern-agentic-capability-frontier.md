@@ -102,7 +102,8 @@ delivery tasks, not implementation authority. See
 | Runtime capability negotiation | parked | Only one host/adapter is in scope; no second-adapter requirement appeared. |
 
 Observed friction was mainly under-specified approved commands, disposable-environment hygiene,
-pre-existing e2e failures, and a lab-DB migration backlog. Those are workflow and environment
+pre-existing e2e failures, and a lab-DB migration backlog. The backlog was resolved after the phase
+by an explicitly authorized migration to the final code head. These are workflow and environment
 issues, not evidence for new agent capabilities.
 
 Only capabilities with a concrete V5-native problem and bounded evaluation should become new candidates.

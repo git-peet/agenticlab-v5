@@ -77,12 +77,14 @@ content-free audit guidance.
 - No capability-frontier expansion by itself: most observed friction was command specification,
   disposable-environment hygiene, and a migration backlog, not missing agent capabilities.
 
-## Environment deviation
+## Environment note
 
 The lab database was migrated to `d4b6f2a91c37` after P2-2 under explicit authorization, then left
-unchanged. The final code head is `a5f9c2d7b143`; migrations `e7c3d5b82a41`, `f04b7d3a91e2`, and
-`a5f9c2d7b143` remain pending for the live stack. The final Pbis2 code has not been manually
-validated in localhost at its own database head.
+unchanged during P2-3 through P2-7. A localhost triage attempt after P2-7 failed with
+`UndefinedTable: triage_revision`, confirming the expected migration backlog. After separate explicit
+authorization, migrations `e7c3d5b82a41`, `f04b7d3a91e2`, and `a5f9c2d7b143` were applied and the
+lab DB reached the final code head `a5f9c2d7b143`. The user confirmed triage then worked. The CORS
+message in the browser was secondary: the unhandled 500 response bypassed the normal CORS path.
 
 C15 dispositions based on this evidence are recorded in
 [`../../backlog/candidates/C15-modern-agentic-capability-frontier.md`](../../backlog/candidates/C15-modern-agentic-capability-frontier.md).
