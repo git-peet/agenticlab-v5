@@ -1,0 +1,11 @@
+run_id,session_role,session_label,tool_name,paired_calls,roundtrip_sum_seconds,median_seconds,p90_seconds,max_seconds,definition,experiment_id
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,bash,40,404.54,5.032,24.590,51.957,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,edit,15,71.93,3.705,10.841,12.443,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,listPendingKnowledgeCandidates,2,4.33,1.841,2.491,2.491,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,promoteKnowledgeCandidate,1,8.72,8.721,8.721,8.721,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,read,5,13.38,2.617,3.312,3.312,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,readKnowledgeRecords,2,70.44,35.222,35.223,35.223,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,recordContextSelectionMetric,2,21.14,2.788,18.353,18.353,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,stageKnowledgeCandidates,1,2.17,2.166,2.166,2.166,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,triageKnowledgeCandidates,1,6.59,6.594,6.594,6.594,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2
+ALPHA-PBI2-P2-5,delivery_pi,p2-5-feedback-analytics,write,6,84.77,7.860,27.809,27.809,Assistant toolCall entry timestamp to matching toolResult entry timestamp,ALPHA-PBI2

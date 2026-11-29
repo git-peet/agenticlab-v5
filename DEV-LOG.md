@@ -3863,3 +3863,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 537 s, 67 tool calls, 2 retrieval calls (0 applicable, 2 no_match), 20.0M tokens, $0.1034, `deepseek-v4.1-flash`, no gate blocks.
 - **Deviations:** lab DB left at `d4b6f2a91c37`; P2-4 migration `e7c3d5b82a41` pending separate approval.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-091 — P2-5 feedback analytics measurement
+
+- **Recorded:** 2026-11-29T09:18:37+01:00
+- **Type:** Pbis2 delivery measurement
+- **Status:** P2-5 complete; metrics preserved under `evaluation/experiments/ALPHA-PBI2/`.
+- **Result:** superuser-only content-free triage feedback aggregates and admin view implemented; 258 backend tests, 30 targeted feedback tests, narrowed e2e 2/2 analytics plus 23/23 conversations passed; client/build/lint clean. One knowledge record promoted; checkpoint B completed.
+- **Measured session:** 736 s, 75 tool calls, 2 retrieval calls (1 applicable, 1 no_match), 28.9M tokens, $0.1820, `deepseek-v4.1-flash`, 2 action-scope gate blocks, none task-breaking.
+- **Deviations:** exact e2e command gave 32/36 from four pre-existing admin user-management failures, reproduced without the new card; narrowed validation used instead. Lab DB left at `d4b6f2a91c37`; migrations `e7c3d5b82a41` and `f04b7d3a91e2` pending separate approval.
+- **Boundary:** no payload change, no publication, no push authorized by this entry.
