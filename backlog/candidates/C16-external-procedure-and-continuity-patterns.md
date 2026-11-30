@@ -207,5 +207,7 @@ Stop and park if:
 
 ## Next safe action
 
-P1b is complete. The next safe action is to preregister P2 external trigger/collision tooling.
-Payload changes, P3, publication, and tag remain unauthorized.
+P1b is complete and P2 is preregistered at
+[`../../evaluation/plans/RC0.1-P2-EXTERNAL-TRIGGER-CHECK.md`](../../evaluation/plans/RC0.1-P2-EXTERNAL-TRIGGER-CHECK.md).
+Execution is not authorized by the plan. Payload changes, P3, publication, and tag remain
+unauthorized.

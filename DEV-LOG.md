@@ -3998,3 +3998,13 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Disposition:** no payload change; C16 now permits preregistering P2 external trigger/collision tooling; P3 and payload changes remain unauthorized.
 - **Docs:** added `evaluation/results/RC0.1-P1b.md`, copied metrics, updated C16.
 - **Boundary:** no canonical application commits, no payload change, no publication, tag, or push authorized.
+
+
+### V5-20261128-103 — RC0.1-P2 preregistration
+
+- **Recorded:** 2026-11-30T11:42:04+01:00
+- **Type:** Experiment preregistration
+- **Status:** P2 preregistered; not executed.
+- **Goal:** determine whether active knowledge-record triggers are present, distinct, and related to prior retrieval outcomes, using an external content-free diagnostic only.
+- **Plan:** added `evaluation/plans/RC0.1-P2-EXTERNAL-TRIGGER-CHECK.md` and manifest with preregistered thresholds, measures, stop conditions, and boundaries.
+- **Boundary:** no checker written, no records read for the experiment yet, no payload change, no record rewrite, no publication, no push authorized.

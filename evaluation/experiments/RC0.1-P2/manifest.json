@@ -1,0 +1,44 @@
+{
+  "experiment": "RC0.1-P2",
+  "title": "External trigger/collision diagnostic",
+  "status": "preregistered",
+  "source_candidate": "V52-C16",
+  "prior_results": ["RC0.1-P1b", "ALPHA-PBI2", "ALPHA-PBI3"],
+  "inputs": {
+    "knowledge_root": "/home/peet/Projects/AlphaProject/AgenticLab/knowledge",
+    "metrics": [
+      "evaluation/experiments/ALPHA-PBI2/metrics",
+      "evaluation/experiments/ALPHA-PBI3/metrics",
+      "evaluation/experiments/RC0.1-P1/metrics",
+      "evaluation/experiments/RC0.1-P1b/metrics"
+    ]
+  },
+  "thresholds": {
+    "collision_warn": 0.5,
+    "collision_high": 0.75,
+    "short_trigger_min_words": 8
+  },
+  "measures": [
+    "records scanned",
+    "trigger present or missing",
+    "short and broad trigger counts",
+    "pairwise collision warnings",
+    "qualitative relation to prior retrieval outcomes"
+  ],
+  "stop_triggers": [
+    "record bodies required",
+    "similarity flags mostly false positives",
+    "clean payload change required",
+    "automatic record rewrite",
+    "content or protected-path exposure"
+  ],
+  "non_goals": [
+    "runtime policy",
+    "automatic routing",
+    "record rewrite",
+    "network",
+    "dependency install",
+    "database access",
+    "publication"
+  ]
+}
