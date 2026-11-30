@@ -4064,3 +4064,18 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Boundary:** scratch copy only, no hooks, no LLM extraction, no payload change, no lab-DB access.
 - **Docs:** added `evaluation/plans/RC0.1-P4-CONTRACT-BREAKING-RENAME.md`, experiment manifest, and a C17 pointer.
 - **Boundary:** no execution, no push authorized.
+
+
+### V5-20261128-108 — RC0.1-P4 result: blast radius confirmed for renames, blind to aliases
+
+- **Recorded:** 2026-11-30T22:04:09+01:00
+- **Type:** External capability probe result
+- **Status:** P4 complete; positive with a sharp boundary; C17 not adopted.
+- **Setup:** two symbols renamed at their definition only in a scratch copy (graphify 0.9.124, code-only, ~2.3 s per graph). Canonical AlphaProject untouched; scratch restored after each rename.
+- **Function case:** `random_lower_string` — graph named all 13 break files (recall 1.000), plus 3 indirect consumers grep could not reach. Zero misses.
+- **Alias case:** `SessionDep` — no graph node at all (`No unique node match`, exit 4); all 10 consumers missed. `CurrentUser` behaves identically. Module-level `Annotated[...]` aliases are not modelled.
+- **Key finding:** both renames aborted the suite at the first `ImportError` in `conftest.py`. The suite enumerates one break site and needs a fix-rerun loop; the graph enumerated all consumers in one 2.3 s query before any edit. That is the concrete regression-prevention value.
+- **Also found:** bare names duplicated across files return `exit 3` (ambiguous) and need a qualified node id.
+- **Disposition:** capability real for rename/move/delete of functions and methods; would justify an opt-in read-only pre-change check if that work becomes frequent. Companion grep is mandatory for aliases. No hook, no always-on block, no payload change, no use as a change-surface predictor.
+- **Docs:** added `evaluation/results/RC0.1-P4.md` and two metrics files; updated C17, backlog README, V5.2-STATUS.
+- **Boundary:** no push, tag, or publication authorized.

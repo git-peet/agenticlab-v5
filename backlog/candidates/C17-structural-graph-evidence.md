@@ -1,6 +1,6 @@
 # V52-C17 — Structural graph evidence for planning
 
-**Status:** `candidate` — probed once; value hypothesis not supported on an additive sample. Parked pending a contract-breaking case.
+**Status:** `candidate` — two probes complete. Confirmed for function/method renames; blind to type aliases. Not adopted.
 
 **Implementation readiness:** **Evaluation only.** Nothing here authorizes a payload change, a hook
 install, an always-on instruction block, or a committed graph artifact. Execution of any probe
@@ -186,9 +186,29 @@ signature/semantic change where dependents must be updated. That is the case whe
 Tool status: installed at user level only; no hooks, no Pi extension, no always-on block, no committed
 artifacts. Retained for further exploration.
 
-**RC0.1-P4 (preregistered):** the P3 result measured blast radius against change surface rather than
-breakage, so a sharper probe now tests the actual claim. Two symbols are renamed at their definition
-only in a scratch copy — `random_lower_string` (14 files, 72 references, called) and `SessionDep`
-(11 files, 58 references, annotation-only alias) — and the graph's reported set is compared against
-real break sites and against grep. See
-[`../../evaluation/plans/RC0.1-P4-CONTRACT-BREAKING-RENAME.md`](../../evaluation/plans/RC0.1-P4-CONTRACT-BREAKING-RENAME.md).
+## Second probe — contract-breaking rename (2026-11-30)
+
+Full detail: [`../../evaluation/results/RC0.1-P4.md`](../../evaluation/results/RC0.1-P4.md).
+
+| Symbol | Edge kind | Graph files | Break files | Recall |
+|---|---|---:|---:|---:|
+| `random_lower_string` | called function | 17 | 13 | **1.000** |
+| `SessionDep` | `Annotated[...]` alias | 0 | 10 | **0.000** |
+
+Confirmed:
+
+- for a **function** rename, `affected` named every break site (13/13) plus three indirect consumers,
+  in ~2.3 s, before any edit;
+- the test suite instead aborted at the first `ImportError` in `conftest.py`, enumerating one site and
+  requiring a fix-rerun loop for the rest;
+- names duplicated across files return `exit 3` (ambiguous) and need a qualified node id.
+
+Hard boundary:
+
+- module-level type aliases (`SessionDep`, `CurrentUser`) have **no graph node**. `affected "SessionDep"`
+  returns `No unique node match` (exit 4) and misses all ten consumers. Annotation changes cannot be
+  audited with this tool; grep is required alongside it.
+
+Disposition: **not adopted.** The capability is real for the rename/move/delete case and would justify
+an opt-in, read-only pre-change check if such work becomes frequent. It does not justify a hook, an
+always-on block, a payload change, or use as a change-surface predictor.

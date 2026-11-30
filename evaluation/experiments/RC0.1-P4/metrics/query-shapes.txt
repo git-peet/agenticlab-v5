@@ -1,0 +1,13 @@
+RC0.1-P4 query shapes observed (graphify 0.9.124, code-only)
+
+random_lower_string         exit 0  resolved
+random_email                exit 0  resolved
+SessionDep                  exit 4  "No unique node match"
+CurrentUser                 exit 4  "No unique node match"
+create_user                 exit 3  ambiguous across 3 files (bare name)
+
+Interpretation:
+- treesitter extraction models functions/classes and import edges;
+- Module-level type aliases (Annotated[...]) produce no node, so they cannot be queried;
+- names duplicated across files need a qualified node id, and the CLI exits non-zero
+  with candidates rather than resolving automatically.
