@@ -3974,3 +3974,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Disposition:** do not promote a payload change; do not proceed to P2/P3. Either park RC0.1 or preregister a revised P1b with a fresh session per arm.
 - **Docs:** added `evaluation/results/RC0.1-P1.md`, copied metrics, updated C16.
 - **Boundary:** no payload change, publication, tag, or push authorized.
+
+
+### V5-20261128-101 — RC0.1-P1b preregistration
+
+- **Recorded:** 2026-11-30T10:01:18+01:00
+- **Type:** Experiment preregistration
+- **Status:** P1b preregistered; not executed.
+- **Design:** two disposable AlphaProject copies at `bbe9f8b`, fresh Pi session per arm, same frozen `has_tags` filter task. Baseline removes the procedure card; candidate keeps it active. No prompt may point the agent to the card.
+- **Goal:** remove P1's long-session confound and test whether trigger-bearing procedure metadata reduces repeated explanation or verification drift.
+- **Docs:** added `evaluation/plans/RC0.1-P1B-FRESH-SESSION-PROBE.md`, experiment manifest and frozen task prompt; updated C16 next-safe-action pointer.
+- **Boundary:** no payload change, no workspace copies created yet, no probe execution, no publication or push authorized.

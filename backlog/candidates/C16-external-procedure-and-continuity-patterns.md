@@ -207,6 +207,7 @@ Stop and park if:
 
 ## Next safe action
 
-P1 is complete. The next safe action is either to park RC0.1 or preregister a revised P1b with a
-fresh session per arm. No P2/P3 work, payload change, publication, or tag is authorized by the
-completed probe.
+P1 is complete. A revised fresh-session, same-task probe is preregistered at
+[`../../evaluation/plans/RC0.1-P1B-FRESH-SESSION-PROBE.md`](../../evaluation/plans/RC0.1-P1B-FRESH-SESSION-PROBE.md).
+Execution is not authorized by the plan; P2/P3 work, payload change, publication, and tag remain
+unauthorized.

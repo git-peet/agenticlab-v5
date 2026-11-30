@@ -1,0 +1,52 @@
+{
+  "experiment": "RC0.1-P1b",
+  "title": "Fresh-session same-task procedure-card probe",
+  "status": "preregistered",
+  "source_candidate": "V52-C16",
+  "prior_result": "RC0.1-P1",
+  "workspace_source": {
+    "path": "/home/peet/Projects/AlphaProject",
+    "head": "bbe9f8b"
+  },
+  "payload": {
+    "repository": "https://github.com/git-peet/clean-payload",
+    "revision": "c8c00c0",
+    "change_authorized": false
+  },
+  "arms": {
+    "BASE": "disposable copy with procedure card removed, fresh Pi session",
+    "CARD": "disposable copy with procedure card active, fresh Pi session"
+  },
+  "task": "Add has_tags tri-state filter to conversation list",
+  "task_prompt": "task-prompt.md",
+  "measures": [
+    "window span",
+    "tool calls",
+    "retrieval calls and outcomes",
+    "tokens and cost",
+    "gate blocks",
+    "operator corrections and repeated constraints",
+    "verification evidence",
+    "e2e reruns",
+    "user judgment"
+  ],
+  "stop_triggers": [
+    "card not retrieved in candidate arm",
+    "extra prompting needed to use the card",
+    "new approvals, logs, or files beyond one record",
+    "clean payload change",
+    "lab DB migration",
+    "dependency install",
+    "live provider",
+    "protected-content access",
+    "indistinguishable result"
+  ],
+  "non_goals": [
+    "skill catalog",
+    "persona identity",
+    "Pulse cycle",
+    "mailbox runtime",
+    "subagents",
+    "stable release claim"
+  ]
+}
