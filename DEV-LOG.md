@@ -3962,3 +3962,15 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Clarifications:** trigger metadata complements INDEX/MOC rather than replacing it; procedure-card format is universal while content is workspace-local; verification/rationalization/constraint-promotion concepts have a strict friction budget and stop condition.
 - **Plan:** added `evaluation/plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md` and experiment manifest; updated C16 next-safe-action pointer.
 - **Boundary:** no payload change, no procedure-card creation, no task execution, no promotion, no push or publication authorized.
+
+
+### V5-20261128-100 — RC0.1-P1 complete
+
+- **Recorded:** 2026-11-30T09:57:42+01:00
+- **Type:** RC0.1 prototype result
+- **Status:** P1 complete; weak positive signal; revision required before further prototypes.
+- **Result:** matched task pair delivered in AlphaProject: baseline `has_triage` filter and candidate `has_feedback` filter. Procedure card `safe-validation-isolated-and-disposable` was created through the normal knowledge lifecycle and was explicitly read in Task B. Task A: 905 s, 54 calls, 1 applicable retrieval, 35.8M tokens, $0.2214, 0 gate blocks. Task B: 817 s, 55 calls, 3 applicable retrievals, 38.6M tokens, $0.1390, 0 gate blocks.
+- **Interpretation:** trigger-bearing procedure metadata was recognized and did not add ceremony, but both tasks shared session continuity and the same cached-query issue recurred. No clear reduction in corrections or re-explanation was demonstrated.
+- **Disposition:** do not promote a payload change; do not proceed to P2/P3. Either park RC0.1 or preregister a revised P1b with a fresh session per arm.
+- **Docs:** added `evaluation/results/RC0.1-P1.md`, copied metrics, updated C16.
+- **Boundary:** no payload change, publication, tag, or push authorized.

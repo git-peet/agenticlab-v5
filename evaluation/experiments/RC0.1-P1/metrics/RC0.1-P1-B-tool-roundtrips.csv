@@ -1,0 +1,11 @@
+run_id,session_role,session_label,tool_name,paired_calls,roundtrip_sum_seconds,median_seconds,p90_seconds,max_seconds,definition,experiment_id
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,bash,22,260.61,8.831,28.953,42.138,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,edit,12,168.67,12.470,22.184,28.339,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,listPendingKnowledgeCandidates,2,16.66,4.343,12.321,12.321,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,promoteKnowledgeCandidate,1,12.14,12.142,12.142,12.142,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,read,9,84.22,7.255,24.139,24.139,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,readKnowledgeRecords,3,38.77,13.224,13.225,13.225,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,recordContextSelectionMetric,2,39.05,7.388,31.662,31.662,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,stageKnowledgeCandidates,1,6.78,6.784,6.784,6.784,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,triageKnowledgeCandidates,1,23.57,23.574,23.574,23.574,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1
+RC0.1-P1-B,delivery_pi,taskB-candidate-has-feedback,write,2,75.31,32.181,43.133,43.133,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1

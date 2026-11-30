@@ -167,10 +167,16 @@ Combine A8 and A9.
 
 ## Disposition
 
-Current disposition: **frame RC0.1 as an optional overlay phase**.
+Current disposition: **RC0.1 remains an optional overlay phase; P1 is complete with a weak positive
+signal and needs revision before further prototypes**.
 
-- P1 is the best first prototype because it combines the clearest convergence and maps to C06 E1.
-- P2 is useful only as external tooling and should not become a payload feature by default.
+- P1 ran as a matched task pair and showed that a trigger-bearing procedure card is recognized and
+  loaded, with no gate blocks and no added ceremony. It did not clearly reduce repeated explanation
+  because both tasks shared session continuity. See
+  [`../../evaluation/results/RC0.1-P1.md`](../../evaluation/results/RC0.1-P1.md).
+- Do not proceed directly to P2/P3 on this evidence. A second paired run with a fresh session per
+  arm is needed before treating the card as beneficial.
+- P2 remains useful only as external tooling and should not become a payload feature by default.
 - P3 is worth testing only if gate-block-derived constraints recur.
 - Everything else remains parked or rejected unless real use changes the evidence.
 
@@ -201,7 +207,6 @@ Stop and park if:
 
 ## Next safe action
 
-A preregistered plan now exists at
-[`../../evaluation/plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md`](../../evaluation/plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md).
-Execution is not authorized by the plan itself; it still requires explicit approval of the probe run,
-task pair, and any knowledge promotion.
+P1 is complete. The next safe action is either to park RC0.1 or preregister a revised P1b with a
+fresh session per arm. No P2/P3 work, payload change, publication, or tag is authorized by the
+completed probe.
