@@ -50,21 +50,36 @@ contain compact ideas that may fit V5’s minimal boundary.
 
 | ID | Concept | Source | V5 fit | Disposition |
 |---|---|---|---|---|
-| A1 | Trigger-bearing descriptions: every procedure states `Use when ...` explicitly | agent-skills frontmatter | Add a precise trigger/load-when line to knowledge records or index entries | **RC0.1 prototype candidate** |
-| A2 | Procedure card anatomy: Overview, When/When not, Process, Rationalizations, Red Flags, Verification | agent-skills `SKILL.md` | One procedure record, not a skill catalog; useful for C06 E1 | **RC0.1 prototype candidate** |
-| A3 | Evidence requirements in verification | agent-skills verification sections | Strengthen existing checkpoint validation entries and implementation logs | Adopt as authoring guidance; no mechanism |
-| A4 | Anti-rationalization and pressure cases | agent-skills rationalization tables and eval pressure prompts | Evaluate whether a procedure holds under “skip tests / no time / I’m authorized” prompts | Evaluation design only |
+| A1 | Trigger-bearing descriptions: every procedure states `Use when ...` explicitly | agent-skills frontmatter | Add a precise trigger/load-when line to knowledge records or index entries; complements INDEX/MOC rather than replacing it | **RC0.1 prototype candidate** |
+| A2 | Procedure card anatomy: Overview, When/When not, Process, Rationalizations, Red Flags, Verification | agent-skills `SKILL.md` | Universal format with workspace-local content; one procedure record, not a skill catalog; useful for C06 E1 | **RC0.1 prototype candidate** |
+| A3 | Evidence requirements in verification | agent-skills verification sections | Strengthen existing checkpoint validation entries and implementation logs under a strict friction budget | Adopt as authoring guidance; no mechanism |
+| A4 | Anti-rationalization and pressure cases | agent-skills rationalization tables and eval pressure prompts | Evaluate whether a procedure holds under “skip tests / no time / I’m authorized” prompts; evaluation-only, not runtime ceremony | Evaluation design only |
 | A5 | Progressive disclosure: main card short, references on demand, scripts over inline code | agent-skills `skill-anatomy.md` | Fits V5 thin-context and host-neutral principles | Adopt as authoring guidance |
 | A6 | Procedure, not workaround: do not encode model-specific or host-specific mechanics | agent-skills `skill-anatomy.md` | Strong fit with V5 portability and action-scope lessons | Adopt as authoring guidance |
-| A7 | Index entries state **what** and **when to load** | identity Dream ritual | Converges with A1; can improve retrieval applicability | **RC0.1 prototype candidate** |
+| A7 | Index entries state **what** and **when to load** | identity Dream ritual | Converges with A1; makes INDEX/MOC entries applicability-aware without changing their map role | **RC0.1 prototype candidate** |
 | A8 | Memory ethics: addition over destruction, compress not erase, abstraction over specifics, signal over noise | identity `SKILL.md`/philosophy | Knowledge record authoring guidance; compatible with active/correction/supersession lifecycle | Adopt as guidance; no mechanism |
-| A9 | Constraint crystallization: record durable refusals discovered through real blocks | identity Pulse/log philosophy | Pbis2 gate blocks produced real durable constraints; promote the fact, never the telemetry | **RC0.1 prototype candidate** |
+| A9 | Constraint crystallization: record durable refusals discovered through real blocks | identity Pulse/log philosophy | Promote only source-backed durable facts, never telemetry; strict dedup and friction rule | **RC0.1 prototype candidate** |
 | A10 | Dream-style consolidation: human-invoked move from active notes to topic files and lean index | identity Dream cycle | Could help if the active corpus grows; automatic routine would add ceremony | Park; reopen only if corpus hygiene becomes a problem |
 | A11 | Pulse-style bounded agency cycle: introspect → scan → plan → act → inscribe → reflect, only with explicit permission | identity Pulse cycle | Could become an opt-in maintenance workflow, but no observed need and risk of scope creep | Park for C01/C05; no RC0.1 prototype yet |
 | A12 | Coordinator decision boundaries: micro/specialist, macro/coordinator, human/consequential | identity coordinator role | Useful authority language; already largely covered by V5’s authority contract | Keep as design reference; reject as mechanism |
 | A13 | Mailbox inbox/outbox and processed folders | identity mailbox pattern | Host/runtime-specific handoff interface; Orca already has stronger primitives | Park under C07/C08; not V5 core |
 | A14 | Identity genesis: SOUL/personality, name, custom Pulse steps | identity genesis | V5 intentionally has no persona/identity layer | Reject for V5 |
 | A15 | Three-tier eval: structural, trigger/routing, behavioral | agent-skills `evals/README.md` | V5 has structural acceptance and external evaluation; deterministic trigger/collision checks are the missing middle tier | **External tooling prototype candidate** |
+
+## Alignment clarifications — 2026-11-30
+
+- **A1/A7 and INDEX/MOC:** trigger metadata does not replace a future INDEX/MOC implementation.
+  INDEX/MOC maps existence and location; trigger metadata supports the decision to load. A future
+  semantic retriever can consume the same trigger text.
+- **A2 portability:** the procedure-card format is universal; the content is workspace-local. A
+  different project should create cards only for its own repeated workflows. No card is justified
+  merely because AlphaProject had one.
+- **Friction budget for A3/A4/A9:** verification evidence, rationalization checks, and constraint
+  promotion must reuse existing checkpoints/records, add no automatic loading or separate log, and
+  stop if they increase ceremony without reducing corrections or re-explanation.
+- **Progressive disclosure / procedure-not-workaround:** the main card stays short and links to
+  details only when needed. Guidance describes goals and capabilities, not model-specific commands or
+  one host’s tool mechanics. This is authoring discipline, not a runtime mechanism.
 
 ## Convergent signal
 
@@ -186,6 +201,7 @@ Stop and park if:
 
 ## Next safe action
 
-No implementation is authorized. The next safe action is to approve a preregistered RC0.1-P1 probe:
-one procedure card, one matched task pair, external metrics, and an explicit no-payload-change
-boundary.
+A preregistered plan now exists at
+[`../../evaluation/plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md`](../../evaluation/plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md).
+Execution is not authorized by the plan itself; it still requires explicit approval of the probe run,
+task pair, and any knowledge promotion.

@@ -3952,3 +3952,13 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Prototype path:** RC0.1 defined as a workspace overlay, not a clean payload revision. P1 trigger/procedure-card probe is the recommended first bounded experiment; P2 external routing check and P3 constraint probe are conditional. Pulse, mailbox, coordinator, persona genesis, and full skill catalog are parked or rejected.
 - **Docs:** added `backlog/candidates/C16-external-procedure-and-continuity-patterns.md`; updated C15, backlog README, and V5.2-STATUS.
 - **Boundary:** no payload change, no application change, no tag, no publication.
+
+
+### V5-20261128-099 — C16 clarifications and RC0.1-P1 preregistration
+
+- **Recorded:** 2026-11-30T09:21:47+01:00
+- **Type:** Candidate refinement and experiment preregistration
+- **Status:** C16 clarified; RC0.1-P1 preregistered; probe not executed.
+- **Clarifications:** trigger metadata complements INDEX/MOC rather than replacing it; procedure-card format is universal while content is workspace-local; verification/rationalization/constraint-promotion concepts have a strict friction budget and stop condition.
+- **Plan:** added `evaluation/plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md` and experiment manifest; updated C16 next-safe-action pointer.
+- **Boundary:** no payload change, no procedure-card creation, no task execution, no promotion, no push or publication authorized.

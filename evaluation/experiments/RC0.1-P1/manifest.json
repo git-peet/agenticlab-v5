@@ -1,0 +1,43 @@
+{
+  "experiment": "RC0.1-P1",
+  "title": "Trigger and procedure-card probe",
+  "status": "preregistered",
+  "source_candidate": "V52-C16",
+  "workspace": {
+    "path": "/home/peet/Projects/AlphaProject",
+    "repository": "https://github.com/git-peet/alphaproject"
+  },
+  "payload": {
+    "repository": "https://github.com/git-peet/clean-payload",
+    "revision": "c8c00c0",
+    "change_authorized": false
+  },
+  "concepts": ["A1", "A2", "A3", "A5", "A6", "A7"],
+  "baseline": "current records and prompts, no procedure card",
+  "candidate": "one workspace-local procedure card with explicit trigger/load-when and verification evidence",
+  "measures": [
+    "window span",
+    "tool calls",
+    "retrieval calls and outcomes",
+    "tokens and cost",
+    "gate blocks",
+    "operator corrections and repeated constraints",
+    "verification evidence",
+    "user judgment"
+  ],
+  "stop_triggers": [
+    "automatic loading or new approvals",
+    "clean payload change",
+    "no behavior change",
+    "materially higher cost without benefit",
+    "lab DB migration, dependency install, live provider, or protected-content access"
+  ],
+  "non_goals": [
+    "skill catalog",
+    "persona identity",
+    "Pulse cycle",
+    "mailbox runtime",
+    "subagents",
+    "stable release claim"
+  ]
+}
