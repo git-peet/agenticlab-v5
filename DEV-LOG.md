@@ -4035,3 +4035,19 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Install note:** `graphifyy` is not installed locally; installation needs separate approval because it requires network access.
 - **Docs:** added C17; updated backlog README and V5.2-STATUS.
 - **Boundary:** no install, no probe execution, no payload change, no hooks, no publication or push authorized.
+
+
+### V5-20261128-106 — RC0.1-P3 probe result: graphify parked
+
+- **Recorded:** 2026-11-30T21:56:14+01:00
+- **Type:** External capability probe result
+- **Status:** P3 complete; value hypothesis not supported on this sample; C17 parked.
+- **Setup:** graphify 0.9.124 installed as a user-level uv tool; code-only AST extraction (~2.4 s per graph, no LLM or API key); ten delivered AlphaProject runs rebuilt at their pre-change commit in `/tmp/p3-scratch`. Canonical workspace untouched.
+- **Headline:** median recall of predicted blast radius against the actual changed-file set was ~0.24 (range 0.0-0.40). Predicted sets were small (0.8-16.8% of the code graph), so this was not a "returned everything" failure.
+- **Why:** all ten runs were additive, so exposed dependents needed no edits; new modules and the whole frontend tree are invisible to a pre-change build; reverse traversal excludes the queried module itself.
+- **Confirmed strengths:** `affected` on a router returned a small, precise, correct dependent set; `god-nodes` identified `models.py` as a change magnet whose blast radius grew 27 -> 35 across P2-1..P2-6.
+- **Measurement caveat:** the preregistered primary measure conflated impact with change surface. Recorded as a design flaw in the result rather than reframed as success.
+- **Operational finding:** the code-only artifact records no source commit (only mtime/ast_hash), so artifact-based staleness detection is impossible; rebuild per commit instead. This weakens any "commit a graph and reuse it" design.
+- **Disposition:** parked. Revisit only for a contract-breaking change where dependents must be updated. No payload change, no hooks, no always-on block, no committed artifacts.
+- **Docs:** added `evaluation/results/RC0.1-P3.md` and two metrics CSVs; updated C17, backlog README, and V5.2-STATUS.
+- **Boundary:** no push, tag, or publication authorized.

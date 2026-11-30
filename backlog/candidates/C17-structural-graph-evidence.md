@@ -1,6 +1,6 @@
 # V52-C17 — Structural graph evidence for planning
 
-**Status:** `candidate` — external capability under evaluation; no implementation selected.
+**Status:** `candidate` — probed once; value hypothesis not supported on an additive sample. Parked pending a contract-breaking case.
 
 **Implementation readiness:** **Evaluation only.** Nothing here authorizes a payload change, a hook
 install, an always-on instruction block, or a committed graph artifact. Execution of any probe
@@ -151,3 +151,37 @@ Stop and park if:
 
 Run the preregistered retrospective probe after explicit approval of the tool install. No payload,
 hook, always-on, or artifact change is authorized by this record.
+
+## Probe result — RC0.1-P3 (2026-11-30)
+
+A ten-run retrospective probe was completed. Full detail:
+[`../../evaluation/results/RC0.1-P3.md`](../../evaluation/results/RC0.1-P3.md).
+
+Confirmed about the tool:
+
+- code-only extraction is fast (~2.4 s), local, and needs no LLM or API key;
+- `affected` on a router returns a small, precise, correct dependent set
+  (`conversations.py` → `api/main.py`, `app/main.py`, `test_conversations.py`);
+- `god-nodes` identifies change magnets directly (`models.py` blast radius grew 27 → 35 across
+  P2-1 … P2-6);
+- 2,296–2,863 nodes, deterministic, reproducible.
+
+Not supported on this sample:
+
+- median recall against the actual changed-file set was ≈ 0.24;
+- all ten runs were additive, so exposed dependents needed no edits;
+- new modules and the entire frontend tree are structurally invisible to a pre-change build;
+- no material near-miss was identified, and no run had a missed-dependent regression.
+
+Operational finding:
+
+- the code-only artifact records no source commit (only `mtime`/`ast_hash` in `manifest.json`), so the
+  staleness check proposed earlier is not possible from the artifact. The safe pattern is to rebuild
+  per commit (~2.4 s) rather than trust a cached graph.
+
+Disposition: **parked**. Revisit only for a contract-breaking change — rename, removal, or
+signature/semantic change where dependents must be updated. That is the case where reverse
+ dependency traversal should pay for itself and the case this sample did not contain.
+
+Tool status: installed at user level only; no hooks, no Pi extension, no always-on block, no committed
+artifacts. Remove with `uv tool uninstall graphifyy` if the capability stays parked.

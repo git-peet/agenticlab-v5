@@ -57,7 +57,7 @@ Status, priority, dependencies, and authorization are separate. A high-interest 
 | V52-C14 | Minimally viable, governance-safe V5 release | complete | RC1 boundary, capability matrix, acceptance suite, and user-facing docs delivered; rating is Ready with limitations | [C14](candidates/C14-minimally-viable-release.md) |
 | V52-C15 | Modern agentic capability frontier | reviewed, parked | Pbis2 and V4 evidence reviewed; no frontier capability selected | [C15](candidates/C15-modern-agentic-capability-frontier.md) |
 | V52-C16 | External procedure and continuity patterns for RC0.1 | framed, parked | Two external skill/identity projects reviewed; trigger-bearing records and one procedure card are the only RC0.1 prototype candidates | [C16](candidates/C16-external-procedure-and-continuity-patterns.md) |
-| V52-C17 | Structural graph evidence for planning | candidate | graphify reviewed as read-only plan-time evidence; retrospective blast-radius probe preregistered; no hooks, always-on, or payload source | [C17](candidates/C17-structural-graph-evidence.md) |
+| V52-C17 | Structural graph evidence for planning | candidate, parked | graphify probed on ten delivered runs; precise router dependency answers but no change-surface or regression evidence on an additive sample; revisit on a contract-breaking change | [C17](candidates/C17-structural-graph-evidence.md) |
 
 ### Working design-review guide (not implementation priority)
 
