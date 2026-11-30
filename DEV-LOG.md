@@ -4021,3 +4021,17 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Docs:** added `evaluation/results/RC0.1-P2.md` and report JSON; updated C16.
 - **Tools:** added `AgenticLab-tools/evaluation/trigger-check.mjs`.
 - **Boundary:** no network, dependency install, DB, live provider, record rewrite, publication, or tag.
+
+
+### V5-20261128-105 — C17 structural graph candidate and RC0.1-P3 preregistration
+
+- **Recorded:** 2026-11-30T21:48:17+01:00
+- **Type:** Candidate creation and experiment preregistration
+- **Status:** C17 framed; P3 preregistered; nothing executed.
+- **Rationale:** V5 carries only the semantic half of a dual-graph model. V4 used graphify for structural blast radius and the user reports strong planning and regression-prevention results. Review found the tool is deterministic, local, AST-based, labels EXTRACTED vs INFERRED edges, and exposes `affected` reverse traversal, god nodes, and communities.
+- **V5 boundary:** only the read-only, manually invoked slice is plausible. Explicitly excluded: git hooks, background rebuilds, always-on instruction injection, MCP requirement, specialist agents, committed graph artifacts, and any clean payload change.
+- **Known risk carried forward:** V4's recorded hook-scope bug silently produced a stale repo-root graph while documentation promised freshness; any V5 use must compare the report's source commit against HEAD and treat a mismatch as unavailable evidence.
+- **Plan:** added `evaluation/plans/RC0.1-P3-RETROSPECTIVE-BLAST-RADIUS.md` and manifest. Ten delivered AlphaProject runs provide ground truth; predicted blast radius at the pre-change commit is compared with actual changed files. Precision is explicitly not a success criterion.
+- **Install note:** `graphifyy` is not installed locally; installation needs separate approval because it requires network access.
+- **Docs:** added C17; updated backlog README and V5.2-STATUS.
+- **Boundary:** no install, no probe execution, no payload change, no hooks, no publication or push authorized.

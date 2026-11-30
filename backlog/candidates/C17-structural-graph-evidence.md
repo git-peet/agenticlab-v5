@@ -1,0 +1,153 @@
+# V52-C17 — Structural graph evidence for planning
+
+**Status:** `candidate` — external capability under evaluation; no implementation selected.
+
+**Implementation readiness:** **Evaluation only.** Nothing here authorizes a payload change, a hook
+install, an always-on instruction block, or a committed graph artifact. Execution of any probe
+requires separate explicit approval, including the tool install.
+
+**Parent:** [`../README.md`](../README.md) · [`../../V5.2-roadmap.md`](../../V5.2-roadmap.md) ·
+related: [C06 procedures](C06-procedures-routines.md), [C08 runtime/adapters](C08-runtime-adapters.md),
+[C15 frontier](C15-modern-agentic-capability-frontier.md),
+[C16 external patterns](C16-external-procedure-and-continuity-patterns.md)
+
+## Problem / value hypothesis
+
+V5 carries one half of a dual-graph knowledge model: semantic project knowledge (what a concept
+means, which decisions and conventions govern it). It has no structural layer (what imports, calls,
+or depends on what).
+
+As a result, `/plan` scope selection and change-impact judgment rely on reading files and grep. That
+works on small surfaces and degrades on larger ones, and it does not systematically surface the class
+of bug where a change is locally correct and globally breaking.
+
+V4 used an external structural graph (`graphify`) for exactly this and the user reports it produced
+very efficient planning and avoided many regression bugs.
+
+**Hypothesis:** a read-only structural graph, consumed as plan-time evidence rather than as
+infrastructure, can improve scope selection and change-impact awareness in V5 without importing V4's
+hooks, always-on injection, or specialist orchestration.
+
+## Sources reviewed
+
+- `https://github.com/Graphify-Labs/graphify` (Apache-2.0), including `graphify/affected.py`,
+  `graphify/hooks.py`, `graphify/always_on/agents-md.md`, `graphify/pi/index.ts`,
+  `docs/how-it-works.md`.
+- V4 `MANUAL.md` §6.15 and `prompts/delivery/plan.md`'s Graph pre-scan.
+- V4 `knowledge/improvements/[done]/graphify-hook-root-scope-gap.md`.
+- V5 evidence: `evaluation/results/ALPHA-PBI2.md`, `RC0.1-P1.md`, `RC0.1-P1b.md`,
+  `RC-SUFFICIENCY-REVIEW-001.md`.
+
+Not installed on this machine at time of writing; no `graphify-out/` artifacts exist locally.
+
+## What the tool actually provides
+
+Deterministic, local, AST-based (tree-sitter, ~40 languages). No LLM for code; no embeddings; no
+vector store.
+
+| Surface | Value |
+|---|---|
+| `affected "<node>"` | reverse dependency traversal — blast radius of a change |
+| God nodes / centrality | where risk concentrates; change magnets |
+| Communities / clusters | coherent change surfaces and subsystem boundaries |
+| `path`, `explain`, `section` | scoped subgraphs instead of raw greps |
+| `GRAPH_REPORT.md` / `graph.json` / `graph.html` | human overview, queryable artifact, browser view |
+| `EXTRACTED` vs `INFERRED` edge tagging | separates read-directly from resolved-by-inference |
+| SHA256 cache + incremental rebuild | re-runs skip unchanged files |
+
+The `EXTRACTED`/`INFERRED` distinction is the most V5-aligned property: evidence and inference are
+labelled separately, and neither is authority.
+
+## V5 fit
+
+**Fits:**
+
+- answers a question V5 cannot: *what depends on this, and what is the blast radius?*
+- complements semantic knowledge rather than competing with it;
+- host-neutral: a CLI that writes files, invocable as a normal tool;
+- requires no specialist agent, no orchestration, no persona;
+- deterministic and local for the code path.
+
+**Conflicts with the current V5 boundary:**
+
+- V4's manual states V4 has *no external infrastructure*; graphify adds a Python tool, networkx,
+  tree-sitter, git hooks, background rebuilds, and a committed artifact tree;
+- graphify's `always_on/agents-md.md` instructs the agent to query the graph before its first grep —
+  always-on injection, which V5 deliberately avoids;
+- post-commit/checkout hooks are runtime automation V5 deliberately avoids;
+- `graph.json` is rewritten whole on every build, producing very large diffs if committed.
+
+**Conclusion:** only the read-only, manually invoked slice is a plausible V5 fit.
+
+## Evidence needed before adoption
+
+The claim to test is narrow and falsifiable:
+
+> For already-delivered work, does graphify's blast-radius output predict the actual change surface,
+> and would it have surfaced risk the agent's own planning did not?
+
+AlphaProject provides ground truth: delivered commits with real changed-file sets plus implementation
+logs. That permits a retrospective probe with no new feature work.
+
+Preconditions the probe must establish:
+
+- the graph can be built locally with one approved install;
+- staleness is detectable (built-from commit vs HEAD);
+- predicted radius is neither trivially everything nor trivially the file itself;
+- the codebase's relevant edge types are present (Python imports/calls; TS/React `imports`,
+  `re_exports`, and `dynamic_import`, since dynamic imports are load-bearing in the frontend).
+
+## Explicit non-goals
+
+- No git hook install; no background rebuild.
+- No always-on instruction block in the payload or workspace instructions.
+- No MCP server requirement.
+- No specialist agent or multi-agent orchestration.
+- No committed `graphify-out/` in the canonical repositories.
+- No clean payload change.
+- No substitution of the graph for tests, gates, checkpoints, or human approval.
+- No claim that the graph is authority: it is evidence, and a stale graph is unavailable evidence.
+
+## Risks and costs
+
+- **Silent staleness.** V4's recorded bug: the hook resolved its rebuild target via `GRAPHIFY_OUT`,
+  defaulted to repo root, and in a scoped package rebuilt the wrong thing while the documentation
+  promised freshness. Any V5 use must compare the report's source commit against HEAD on every read
+  and treat a mismatch as *unavailable*, not as weak evidence.
+- **Value scales with codebase size.** graphify's own benchmark shows ~1x token benefit at 6 files
+  and large benefit at larger corpora. On AlphaProject the expected benefit is structural clarity,
+  not compression.
+- **Artifact churn.** Whole-file graph rewrites make committed graphs noisy; keep them uncommitted.
+- **Install weight and update drift.** A third-party tool becomes part of the workflow; its output
+  format carries a schema version and can change.
+- **Adoption creep.** The always-on block and hooks are the tempting parts, and are precisely the
+  ones V5 should not take.
+
+## Evaluation path
+
+1. **RC0.1-P3 retrospective blast-radius probe** (preregistered separately): build the graph
+   read-only in a scratch copy of AlphaProject, then for each delivered PBI compare `affected` output
+   at the pre-change commit against that PBI's actual changed-file set.
+2. If the probe shows real predictive value, consider a bounded **opt-in `/plan` pre-scan**:
+   a manual, read-only step whose output is evidence in the plan, never an automatic input.
+3. Only if that proves valuable — and only with separate approval — consider whether the capability
+   deserves any representation in the payload at all, most likely as a documented optional external
+   step rather than code.
+
+## Revisit / stop triggers
+
+Proceed if the retrospective probe shows the graph predicts real change surface and surfaces at least
+one genuine near-miss.
+
+Stop and park if:
+
+- the graph cannot be built without disproportionate install or maintenance weight;
+- predicted radius is trivially broad or trivially narrow;
+- relevant edge types are missing for the target stack;
+- staleness cannot be detected reliably;
+- the only way to get value is a hook or always-on injection.
+
+## Next safe action
+
+Run the preregistered retrospective probe after explicit approval of the tool install. No payload,
+hook, always-on, or artifact change is authorized by this record.
