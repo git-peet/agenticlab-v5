@@ -1,0 +1,69 @@
+{
+  "experiment": "RC0.1-P4",
+  "title": "Contract-breaking rename probe",
+  "status": "preregistered",
+  "source_candidate": "V52-C17",
+  "prior_probe": "RC0.1-P3",
+  "claim_under_test": "affected covers files that break on a contract-breaking rename, and surfaces break sites the suite does not reach",
+  "subject": {
+    "workspace": "/home/peet/Projects/AlphaProject",
+    "access": "read-only via scratch copy",
+    "repository": "https://github.com/git-peet/alphaproject"
+  },
+  "tool": {
+    "name": "graphify",
+    "version": "0.9.124",
+    "install": "user-level uv tool",
+    "mode": "code-only extraction, no LLM",
+    "hooks_allowed": false,
+    "committed_artifacts_allowed": false
+  },
+  "symbols": [
+    {
+      "name": "random_lower_string",
+      "defined_in": "backend/tests/utils/utils.py",
+      "files": 14,
+      "references": 72,
+      "edge_kind": "called function",
+      "expected_role": "positive case"
+    },
+    {
+      "name": "SessionDep",
+      "defined_in": "backend/app/api/deps.py",
+      "files": 11,
+      "references": 58,
+      "edge_kind": "type alias in annotations",
+      "expected_role": "boundary case"
+    }
+  ],
+  "method": [
+    "build code-only graph in scratch copy at HEAD",
+    "collect affected set G",
+    "collect textual reference set T by grep, excluding definition file",
+    "rename definition only, leave call sites untouched",
+    "run bash backend/scripts/test-isolated.sh, collect real break set B"
+  ],
+  "measures": [
+    "recall of real break sites G intersect B over B",
+    "coverage of textual references G intersect T over T",
+    "textual references missed T minus G",
+    "graph misses that actually broke",
+    "graph-only files G minus T",
+    "untested references T minus B"
+  ],
+  "prerequisites": ["graphify installed", "db compose service reachable"],
+  "stop_triggers": [
+    "graph output empty or definition-file only",
+    "grep coverage greatly exceeds graph coverage with no compensating precision",
+    "unapproved service, network, or dependency change",
+    "canonical workspace mutation required"
+  ],
+  "non_goals": [
+    "git hooks",
+    "always-on instructions",
+    "LLM extraction",
+    "committed graph artifacts",
+    "payload change",
+    "publication"
+  ]
+}

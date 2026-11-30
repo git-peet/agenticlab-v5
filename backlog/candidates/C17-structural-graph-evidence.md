@@ -184,4 +184,11 @@ signature/semantic change where dependents must be updated. That is the case whe
  dependency traversal should pay for itself and the case this sample did not contain.
 
 Tool status: installed at user level only; no hooks, no Pi extension, no always-on block, no committed
-artifacts. Remove with `uv tool uninstall graphifyy` if the capability stays parked.
+artifacts. Retained for further exploration.
+
+**RC0.1-P4 (preregistered):** the P3 result measured blast radius against change surface rather than
+breakage, so a sharper probe now tests the actual claim. Two symbols are renamed at their definition
+only in a scratch copy — `random_lower_string` (14 files, 72 references, called) and `SessionDep`
+(11 files, 58 references, annotation-only alias) — and the graph's reported set is compared against
+real break sites and against grep. See
+[`../../evaluation/plans/RC0.1-P4-CONTRACT-BREAKING-RENAME.md`](../../evaluation/plans/RC0.1-P4-CONTRACT-BREAKING-RENAME.md).

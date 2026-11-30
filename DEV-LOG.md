@@ -4051,3 +4051,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Disposition:** parked. Revisit only for a contract-breaking change where dependents must be updated. No payload change, no hooks, no always-on block, no committed artifacts.
 - **Docs:** added `evaluation/results/RC0.1-P3.md` and two metrics CSVs; updated C17, backlog README, and V5.2-STATUS.
 - **Boundary:** no push, tag, or publication authorized.
+
+
+### V5-20261128-107 — RC0.1-P4 preregistration (contract-breaking rename)
+
+- **Recorded:** 2026-11-30T22:02:15+01:00
+- **Type:** Experiment preregistration
+- **Status:** P4 preregistered; not executed.
+- **Context:** P3 measured blast radius against change surface and got low recall (median ~0.24) because all ten runs were additive. `affected` answers "who breaks if I change this?", which additive work never exercises.
+- **Design:** in a scratch copy, rename a symbol at its definition only and compare `affected` output against real break sites and against grep. Two symbols chosen for different edge kinds, both verified by grep at preregistration: `random_lower_string` (14 files, 72 refs, called) and `SessionDep` (11 files, 58 refs, annotation-only alias).
+- **Primary measure:** recall of real break sites. Secondary: coverage of textual references, graph misses that actually broke, and untested references (latent breakage the suite cannot see).
+- **Boundary:** scratch copy only, no hooks, no LLM extraction, no payload change, no lab-DB access.
+- **Docs:** added `evaluation/plans/RC0.1-P4-CONTRACT-BREAKING-RENAME.md`, experiment manifest, and a C17 pointer.
+- **Boundary:** no execution, no push authorized.
