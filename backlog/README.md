@@ -54,8 +54,9 @@ Status, priority, dependencies, and authorization are separate. A high-interest 
 | V52-C11 | Project bootstrap, greenfield setup, and workspace isolation | initialization and reviewed refresh implemented | Fresh initialization validated in exp6, exp8, and exp9; provenance recorded at init and a day-one refresh is a verified no-op; collision handling, reset/rollback, and obsolete-path removal remain open | [C11](candidates/C11-bootstrap-and-scope.md) |
 | V52-C12 | Codemode-assisted Pi tool orchestration and context shaping | candidate | Preserve as an optional Pi capability to evaluate only on a concrete context/tool-flow need; no V5 benefit or nested-gate behavior demonstrated | [C12](candidates/C12-codemode-orchestration.md) |
 | V52-C13 | Bounded knowledge query shaping and retrieval preflight | candidate | R1 showed repeated broad-query misses; prefer prompt/record guidance first, then consider a bounded preflight or C12 A/B only with evidence | [C13](candidates/C13-bounded-knowledge-query-shaping.md) |
-| V52-C14 | Minimally viable, governance-safe V5 release | candidate | Release boundary, capability matrix, acceptance suite, and user-facing docs without new mechanisms | [C14](candidates/C14-minimally-viable-release.md) |
-| V52-C15 | Modern agentic capability frontier | framed | Capability review for skills, memory/RAG, MCP/tools, subagents, context policy, and routing; no implementation selected | [C15](candidates/C15-modern-agentic-capability-frontier.md) |
+| V52-C14 | Minimally viable, governance-safe V5 release | complete | RC1 boundary, capability matrix, acceptance suite, and user-facing docs delivered; rating is Ready with limitations | [C14](candidates/C14-minimally-viable-release.md) |
+| V52-C15 | Modern agentic capability frontier | reviewed, parked | Pbis2 and V4 evidence reviewed; no frontier capability selected | [C15](candidates/C15-modern-agentic-capability-frontier.md) |
+| V52-C16 | External procedure and continuity patterns for RC0.1 | framed | Two external skill/identity projects reviewed; trigger-bearing records and one procedure card are the only RC0.1 prototype candidates | [C16](candidates/C16-external-procedure-and-continuity-patterns.md) |
 
 ### Working design-review guide (not implementation priority)
 

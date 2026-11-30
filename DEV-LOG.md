@@ -3940,3 +3940,15 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Possible probes:** one worked-example procedure probe under C06 and one continuity recovery probe under C05, both requiring preregistration and explicit approval before any implementation.
 - **Docs:** added `evaluation/plans/RC-SUFFICIENCY-REVIEW-001.md` and `evaluation/results/RC-SUFFICIENCY-REVIEW-001.md`; updated C05, C06, and C15.
 - **Boundary:** documentation only; no payload, application, tag, publication, or release-state change.
+
+
+### V5-20261128-098 — External skill/identity pattern review
+
+- **Recorded:** 2026-11-30T08:54:10+01:00
+- **Type:** Backlog candidate creation
+- **Status:** C16 framed; no implementation or payload change.
+- **Sources:** read-only review of `Clean Baselines/agent-skills-main` and `Clean Baselines/identity-agent-skill-main`, plus prior Pbis2/P3-1 and RC sufficiency evidence.
+- **Finding:** strongest convergent idea is trigger discipline — explicit `Use when` / `load when` contracts for procedures and knowledge records. Other actionable concepts are a single procedure-card format, evidence-based verification, constraint crystallization from real blocks, and an external trigger/collision check.
+- **Prototype path:** RC0.1 defined as a workspace overlay, not a clean payload revision. P1 trigger/procedure-card probe is the recommended first bounded experiment; P2 external routing check and P3 constraint probe are conditional. Pulse, mailbox, coordinator, persona genesis, and full skill catalog are parked or rejected.
+- **Docs:** added `backlog/candidates/C16-external-procedure-and-continuity-patterns.md`; updated C15, backlog README, and V5.2-STATUS.
+- **Boundary:** no payload change, no application change, no tag, no publication.

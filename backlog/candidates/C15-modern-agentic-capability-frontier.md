@@ -115,6 +115,8 @@ startup were all speculative, deliberately excluded from V5, or already covered 
 Continuity and procedure support remain the only plausible value probes, and both require bounded
 evaluation before any mechanism work. See
 [`../../evaluation/results/RC-SUFFICIENCY-REVIEW-001.md`](../../evaluation/results/RC-SUFFICIENCY-REVIEW-001.md).
+Later external reviews of a skill catalog and an identity/continuity skill are preserved in
+[C16 external procedure and continuity patterns](C16-external-procedure-and-continuity-patterns.md).
 
 Only capabilities with a concrete V5-native problem and bounded evaluation should become new candidates.
 
