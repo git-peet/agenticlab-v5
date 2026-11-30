@@ -167,16 +167,20 @@ Combine A8 and A9.
 
 ## Disposition
 
-Current disposition: **RC0.1 remains an optional overlay phase; P1b gives a moderate positive
-signal and P2 external tooling is now justified**.
+Current disposition: **RC0.1 remains an optional overlay phase; P1b is moderately positive, P2 is
+inconclusive on collisions, and no payload change is justified**.
 
 - P1 was weak because both tasks shared session continuity.
   [`../../evaluation/results/RC0.1-P1.md`](../../evaluation/results/RC0.1-P1.md)
 - P1b used fresh sessions and the same task. The procedure card was found semantically without being
   named; the candidate arm used 20 fewer tool calls and 1.23M fewer tokens, and avoided the baseline
   test-design correction. See [`../../evaluation/results/RC0.1-P1b.md`](../../evaluation/results/RC0.1-P1b.md).
-- P2 external trigger/collision tooling may now be preregistered. It remains external and must not
-  become a payload feature by default.
+- P2 ran as an external content-free diagnostic. Only 1 of 24 active records had an explicit
+  trigger line, so collision analysis was inconclusive. See
+  [`../../evaluation/results/RC0.1-P2.md`](../../evaluation/results/RC0.1-P2.md).
+- Keep the diagnostic advisory. Do not bulk-rewrite records or change the payload format. Selected
+  high-value records may gain optional trigger lines through the normal knowledge lifecycle and
+  explicit approval.
 - P3 and any payload-format change still require more evidence.
 - Everything else remains parked or rejected unless real use changes the evidence.
 
@@ -207,7 +211,6 @@ Stop and park if:
 
 ## Next safe action
 
-P1b is complete and P2 is preregistered at
-[`../../evaluation/plans/RC0.1-P2-EXTERNAL-TRIGGER-CHECK.md`](../../evaluation/plans/RC0.1-P2-EXTERNAL-TRIGGER-CHECK.md).
-Execution is not authorized by the plan. Payload changes, P3, publication, and tag remain
-unauthorized.
+P1b and P2 are complete. Park further RC0.1 prototyping unless new real work shows a repeated
+trigger-format or continuity problem. Payload changes, P3, bulk record rewrites, publication, and
+tag remain unauthorized.

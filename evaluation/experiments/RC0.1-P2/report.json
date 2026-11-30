@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "config": {
+    "collision_warn": 0.5,
+    "collision_high": 0.75,
+    "short_trigger_min_words": 8,
+    "generic_terms_are_explicit": true,
+    "output_is_content_free": true
+  },
+  "triggers": {
+    "records_scanned": 24,
+    "trigger_present": 1,
+    "missing": [
+      {
+        "id": "account-export-bundle-contract"
+      },
+      {
+        "id": "bearer-auth-blocks-plain-download-links"
+      },
+      {
+        "id": "biome-and-precommit-exclude-generated-client"
+      },
+      {
+        "id": "client-generation-script-side-effects"
+      },
+      {
+        "id": "conversation-has-triage-filter-semantics"
+      },
+      {
+        "id": "conversation-list-e2e-force-refetch"
+      },
+      {
+        "id": "conversation-tag-semantics"
+      },
+      {
+        "id": "dashboard-owner-scoped-counts"
+      },
+      {
+        "id": "echo-safe-raw-body-endpoints"
+      },
+      {
+        "id": "env-override-redirects-pytest-and-alembic"
+      },
+      {
+        "id": "fastapi-422-echoes-submitted-input"
+      },
+      {
+        "id": "feedback-analytics-revision-source"
+      },
+      {
+        "id": "generate-client-normalizes-trailing-whitespace"
+      },
+      {
+        "id": "isolated-runner-requires-running-postgres"
+      },
+      {
+        "id": "no-xtrace-with-database-url"
+      },
+      {
+        "id": "playwright-compose-targets-app-database"
+      },
+      {
+        "id": "playwright-text-locators-match-substrings"
+      },
+      {
+        "id": "post-commit-best-effort-audit"
+      },
+      {
+        "id": "session-fixture-leaves-new-tables"
+      },
+      {
+        "id": "strenum-string-column-returns-str"
+      },
+      {
+        "id": "triage-client-injected-via-fastapi-dependency"
+      },
+      {
+        "id": "triage-revision-projection-pattern"
+      },
+      {
+        "id": "ui-treats-403-as-logout"
+      }
+    ],
+    "short": [],
+    "broad": [],
+    "pairwise": {
+      "warn_count": 0,
+      "high_count": 0,
+      "pairs": []
+    }
+  },
+  "retrieval": {
+    "ALPHA-PBI2": {
+      "calls": 20,
+      "applicable": 11,
+      "no_match": 9,
+      "runs": 7
+    },
+    "ALPHA-PBI3": {
+      "calls": 2,
+      "applicable": 0,
+      "no_match": 2,
+      "runs": 1
+    },
+    "RC0.1-P1": {
+      "calls": 4,
+      "applicable": 4,
+      "no_match": 0,
+      "runs": 2
+    },
+    "RC0.1-P1b": {
+      "calls": 7,
+      "applicable": 7,
+      "no_match": 0,
+      "runs": 2
+    }
+  }
+}

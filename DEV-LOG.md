@@ -4008,3 +4008,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Goal:** determine whether active knowledge-record triggers are present, distinct, and related to prior retrieval outcomes, using an external content-free diagnostic only.
 - **Plan:** added `evaluation/plans/RC0.1-P2-EXTERNAL-TRIGGER-CHECK.md` and manifest with preregistered thresholds, measures, stop conditions, and boundaries.
 - **Boundary:** no checker written, no records read for the experiment yet, no payload change, no record rewrite, no publication, no push authorized.
+
+
+### V5-20261128-104 — RC0.1-P2 complete
+
+- **Recorded:** 2026-11-30T11:43:54+01:00
+- **Type:** External diagnostic result
+- **Status:** P2 complete; collision question inconclusive; no payload change.
+- **Result:** external content-free diagnostic scanned 24 active AlphaProject records; only 1 had an explicit trigger line (`safe-validation-isolated-and-disposable`), 23 had none, and no collision/short/broad flags were computable. Prior retrieval totals were aggregated for comparison.
+- **Interpretation:** explicit trigger metadata is effectively absent, and the one triggered record was found semantically in P1b. With only one trigger, zero collisions do not prove non-overlap; missing triggers also cannot be causally tied to earlier no-match outcomes.
+- **Disposition:** keep diagnostic advisory; do not bulk-rewrite records; do not change payload format. Park further RC0.1 work unless new evidence appears.
+- **Docs:** added `evaluation/results/RC0.1-P2.md` and report JSON; updated C16.
+- **Tools:** added `AgenticLab-tools/evaluation/trigger-check.mjs`.
+- **Boundary:** no network, dependency install, DB, live provider, record rewrite, publication, or tag.
