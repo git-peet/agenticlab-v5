@@ -106,6 +106,16 @@ pre-existing e2e failures, and a lab-DB migration backlog. The backlog was resol
 by an explicitly authorized migration to the final code head. These are workflow and environment
 issues, not evidence for new agent capabilities.
 
+### V4 backlog cross-check — 2026-11-29
+
+The V4 improvement backlog was reviewed under the RC-sufficiency lens. No V4 item justifies a
+shipped capability change: skills starter packs, routines, episodic recall, Jev decision support,
+multi-agent runtimes, meta-harnesses, content redaction, loop caps, harness parity, and greenfield
+startup were all speculative, deliberately excluded from V5, or already covered in lighter form.
+Continuity and procedure support remain the only plausible value probes, and both require bounded
+evaluation before any mechanism work. See
+[`../../evaluation/results/RC-SUFFICIENCY-REVIEW-001.md`](../../evaluation/results/RC-SUFFICIENCY-REVIEW-001.md).
+
 Only capabilities with a concrete V5-native problem and bounded evaluation should become new candidates.
 
 ## Risks and costs

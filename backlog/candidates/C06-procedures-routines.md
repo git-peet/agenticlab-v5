@@ -37,4 +37,4 @@ Before adding a procedure, show a concrete repeat/problem and define trigger, ap
 
 ## Timing / next action
 
-Keep candidate possibilities in the portfolio. Extract a first procedure only when real active work exposes repetition or the user explicitly selects an already well-evidenced process; do not delay the first V5 skeleton to build a skills ecosystem.
+Keep candidate possibilities in the portfolio. Extract a first procedure only when real active work exposes repetition or the user explicitly selects an already well-evidenced process; do not delay the first V5 skeleton to build a skills ecosystem. The RC sufficiency review identified one possible bounded probe: a single worked-example procedure for the recurring isolated-validation pattern, with a stop condition of no measurable reduction in corrections or ceremony. No universal starter pack or Routines tier is selected.

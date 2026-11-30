@@ -3928,3 +3928,15 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Measured session:** 494 s, 52 tool calls, 2 retrieval calls (0 applicable, 2 no_match), 31.1M tokens, $0.2020, `deepseek-v4.1-flash`, no gate blocks.
 - **Deviations:** no schema change and no lab-DB migration; live backend health 200 and OpenAPI registers `/api/v1/dashboard/summary`; final browser confirmation left to the user.
 - **Boundary:** no payload change, no publication, no push authorized by this entry.
+
+
+### V5-20261128-097 — RC sufficiency review
+
+- **Recorded:** 2026-11-30T08:43:12+01:00
+- **Type:** Backlog / RC scope review
+- **Status:** Complete; no RC scope change and no payload change.
+- **Sources:** V5 candidates C01-C15, Pbis2 and P3-1 results, and the V4 improvement backlog under `/home/peet/Projects/AgenticLab-V4/knowledge/improvements/` (open and done items).
+- **Finding:** no V4 or V5 candidate justifies shipping a new mechanism in RC. Most ideas were speculative, deliberately excluded from V5, or already covered in lighter form. Evidence from real work remains non-interference rather than causal benefit.
+- **Possible probes:** one worked-example procedure probe under C06 and one continuity recovery probe under C05, both requiring preregistration and explicit approval before any implementation.
+- **Docs:** added `evaluation/plans/RC-SUFFICIENCY-REVIEW-001.md` and `evaluation/results/RC-SUFFICIENCY-REVIEW-001.md`; updated C05, C06, and C15.
+- **Boundary:** documentation only; no payload, application, tag, publication, or release-state change.
