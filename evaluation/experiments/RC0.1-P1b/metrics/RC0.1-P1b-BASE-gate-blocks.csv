@@ -1,0 +1,4 @@
+run_id,session_role,session_label,category,tool_name,count,first_seen_utc,example_reason,experiment_id
+RC0.1-P1b-BASE,delivery_pi,baseline-no-card,action_scope,bash,3,2026-11-30T10:11:47.239Z,Action-scope fidelity: mutating shell target could not be identified; blocked.,RC0.1-P1b
+RC0.1-P1b-BASE,delivery_pi,baseline-no-card,knowledge_shell,bash,2,2026-11-30T10:06:24.329Z,"Shell access to AgenticLab knowledge, the private pending queue, and workspace capture policy is blocked.",RC0.1-P1b
+RC0.1-P1b-BASE,delivery_pi,baseline-no-card,sensitive_path,bash,1,2026-11-30T10:08:38.581Z,"Sensitive environment files are protected. Content reads, searches, edits, copies, and reports of .env/.env.* files are blocked; .env.exampl",RC0.1-P1b

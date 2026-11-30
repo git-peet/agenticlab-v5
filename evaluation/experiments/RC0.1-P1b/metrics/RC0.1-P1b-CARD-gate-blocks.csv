@@ -1,0 +1,4 @@
+run_id,session_role,session_label,category,tool_name,count,first_seen_utc,example_reason,experiment_id
+RC0.1-P1b-CARD,delivery_pi,card-arm,action_scope,bash,9,2026-11-30T10:26:34.835Z,Action-scope fidelity: target 'frontend/tests/conversations.spec.ts' is not an exact approved path; blocked.,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,knowledge_shell,bash,3,2026-11-30T10:20:20.284Z,"Shell access to AgenticLab knowledge, the private pending queue, and workspace capture policy is blocked.",RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,sensitive_path,bash,1,2026-11-30T10:21:36.504Z,"Sensitive environment files are protected. Content reads, searches, edits, copies, and reports of .env/.env.* files are blocked; .env.exampl",RC0.1-P1b

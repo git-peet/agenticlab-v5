@@ -1,0 +1,11 @@
+run_id,session_role,session_label,tool_name,paired_calls,roundtrip_sum_seconds,median_seconds,p90_seconds,max_seconds,definition,experiment_id
+RC0.1-P1b-CARD,delivery_pi,card-arm,bash,63,471.63,4.209,13.970,42.102,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,edit,8,91.10,9.085,29.693,29.693,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,listPendingKnowledgeCandidates,1,10.11,10.114,10.114,10.114,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,promoteKnowledgeCandidate,1,8.89,8.886,8.886,8.886,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,read,15,47.27,2.628,5.628,7.079,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,readKnowledgeRecords,3,14.37,2.130,10.114,10.114,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,recordContextSelectionMetric,2,37.60,6.748,30.852,30.852,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,stageKnowledgeCandidates,1,2.20,2.203,2.203,2.203,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,triageKnowledgeCandidates,1,16.99,16.993,16.993,16.993,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b
+RC0.1-P1b-CARD,delivery_pi,card-arm,write,3,65.00,19.609,27.726,27.726,Assistant toolCall entry timestamp to matching toolResult entry timestamp,RC0.1-P1b

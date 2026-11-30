@@ -3985,3 +3985,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Goal:** remove P1's long-session confound and test whether trigger-bearing procedure metadata reduces repeated explanation or verification drift.
 - **Docs:** added `evaluation/plans/RC0.1-P1B-FRESH-SESSION-PROBE.md`, experiment manifest and frozen task prompt; updated C16 next-safe-action pointer.
 - **Boundary:** no payload change, no workspace copies created yet, no probe execution, no publication or push authorized.
+
+
+### V5-20261128-102 — RC0.1-P1b complete
+
+- **Recorded:** 2026-11-30T11:34:31+01:00
+- **Type:** RC0.1 prototype result
+- **Status:** P1b complete; moderate positive signal; P2 external tooling justified.
+- **Design:** two disposable AlphaProject copies, fresh Pi session per arm, same frozen `has_tags` task. BASE removed the procedure card; CARD kept it active. The prompt did not mention the card.
+- **Result:** BASE 826 s, 118 calls, 4 applicable retrievals, 8.24M tokens, $0.0728, 6 gate blocks. CARD 825 s, 98 calls, 3 applicable retrievals, 7.01M tokens, $0.0765, 13 gate blocks. The card was found semantically without being named. Both arms passed backend and 26/26 e2e.
+- **Interpretation:** fewer calls/tokens and fewer test-design corrections in CARD. Extra CARD gate blocks were caused by a checkpoint omission corrected by the harness, not by the card.
+- **Disposition:** no payload change; C16 now permits preregistering P2 external trigger/collision tooling; P3 and payload changes remain unauthorized.
+- **Docs:** added `evaluation/results/RC0.1-P1b.md`, copied metrics, updated C16.
+- **Boundary:** no canonical application commits, no payload change, no publication, tag, or push authorized.

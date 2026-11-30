@@ -167,17 +167,17 @@ Combine A8 and A9.
 
 ## Disposition
 
-Current disposition: **RC0.1 remains an optional overlay phase; P1 is complete with a weak positive
-signal and needs revision before further prototypes**.
+Current disposition: **RC0.1 remains an optional overlay phase; P1b gives a moderate positive
+signal and P2 external tooling is now justified**.
 
-- P1 ran as a matched task pair and showed that a trigger-bearing procedure card is recognized and
-  loaded, with no gate blocks and no added ceremony. It did not clearly reduce repeated explanation
-  because both tasks shared session continuity. See
-  [`../../evaluation/results/RC0.1-P1.md`](../../evaluation/results/RC0.1-P1.md).
-- Do not proceed directly to P2/P3 on this evidence. A second paired run with a fresh session per
-  arm is needed before treating the card as beneficial.
-- P2 remains useful only as external tooling and should not become a payload feature by default.
-- P3 is worth testing only if gate-block-derived constraints recur.
+- P1 was weak because both tasks shared session continuity.
+  [`../../evaluation/results/RC0.1-P1.md`](../../evaluation/results/RC0.1-P1.md)
+- P1b used fresh sessions and the same task. The procedure card was found semantically without being
+  named; the candidate arm used 20 fewer tool calls and 1.23M fewer tokens, and avoided the baseline
+  test-design correction. See [`../../evaluation/results/RC0.1-P1b.md`](../../evaluation/results/RC0.1-P1b.md).
+- P2 external trigger/collision tooling may now be preregistered. It remains external and must not
+  become a payload feature by default.
+- P3 and any payload-format change still require more evidence.
 - Everything else remains parked or rejected unless real use changes the evidence.
 
 ## Risks and costs
@@ -207,7 +207,5 @@ Stop and park if:
 
 ## Next safe action
 
-P1 is complete. A revised fresh-session, same-task probe is preregistered at
-[`../../evaluation/plans/RC0.1-P1B-FRESH-SESSION-PROBE.md`](../../evaluation/plans/RC0.1-P1B-FRESH-SESSION-PROBE.md).
-Execution is not authorized by the plan; P2/P3 work, payload change, publication, and tag remain
-unauthorized.
+P1b is complete. The next safe action is to preregister P2 external trigger/collision tooling.
+Payload changes, P3, publication, and tag remain unauthorized.
