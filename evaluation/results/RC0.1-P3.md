@@ -2,6 +2,9 @@
 
 - **Date:** 2026-11-30
 - **Status:** completed; **value hypothesis not supported on this sample**; tool behaviour confirmed.
+  **Superseded on interpretation by [`RC0.1-P4.md`](RC0.1-P4.md) and [`RC0.1-P5.md`](RC0.1-P5.md)**:
+  this probe used reverse-only traversal on an additive sample, which conflated impact with change
+  surface. The measurements below stand; the conclusion "parked" does not.
 - **Plan:** [`../plans/RC0.1-P3-RETROSPECTIVE-BLAST-RADIUS.md`](../plans/RC0.1-P3-RETROSPECTIVE-BLAST-RADIUS.md)
 - **Experiment:** [`../experiments/RC0.1-P3/manifest.json`](../experiments/RC0.1-P3/manifest.json)
 - **Data:** [`../experiments/RC0.1-P3/metrics/`](../experiments/RC0.1-P3/metrics/)
@@ -109,16 +112,14 @@ rather than trusting a cached graph. That materially weakens the "commit a graph
 
 ## Decision
 
-Per the preregistered rules — no near-miss identified, and the required edge types (frontend↔backend)
-absent — the capability is **parked**, not adopted.
+Per the preregistered rules — no near-miss identified, and the required edge types
+(frontend↔backend) absent — the capability was recorded as **parked** at the time of this probe.
 
-This is not a rejection of the tool. It is a rejection of the *specific proposition* that a structural
-graph would have predicted this project's change surface or prevented its regressions. That
-proposition was untested by ten additive runs.
-
-Revisit when a real change is **contract-breaking** — a rename, a removal, or a signature/semantic
-change where dependents must be updated. That is the case where reverse dependency traversal pays
-for itself, and it is the case this sample did not contain.
+**That disposition is superseded.** P4 and P5 showed this probe used the wrong instrument: reverse-only
+traversal, applied to additive work. See [`RC0.1-P4.md`](RC0.1-P4.md),
+[`RC0.1-P5.md`](RC0.1-P5.md), and the consolidated disposition in
+[`../../backlog/candidates/C17-structural-graph-evidence.md`](../../backlog/candidates/C17-structural-graph-evidence.md).
+The measurements in this record stand; only the framing was wrong.
 
 ## Boundaries observed
 

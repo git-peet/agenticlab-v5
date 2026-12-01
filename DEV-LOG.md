@@ -4108,3 +4108,18 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Caveat:** touch-set extraction is heuristic (paths mostly inside bash commands), 10 runs, one stack, all additive or contained.
 - **Docs:** added `evaluation/results/RC0.1-P5.md` and three metrics CSVs; updated C17, backlog README, V5.2-STATUS.
 - **Boundary:** no push, tag, or publication authorized.
+
+
+### V5-20261128-111 — RC0.1 closeout, documentation reconciliation, and handoff
+
+- **Recorded:** 2026-12-01T08:26:16+01:00
+- **Type:** Phase closeout and documentation reconciliation
+- **Status:** RC0.1 complete; documentation reconciled; handoff written.
+- **Reconciled, C17:** removed two duplicate/parked dispositions for one consolidated disposition; marked the `SessionDep` table row superseded by the correction; replaced the stale "next safe action" (which still told a reader to run a completed probe); recorded P6 frontend-reach as a parked, undesigned follow-up.
+- **Reconciled, C16:** status line corrected to `framed, parked`; next-safe-action no longer implies further RC0.1 work; reflection that P1/P1b/P2 all executed.
+- **Reconciled, RC-SUFFICIENCY-REVIEW-001:** E1 annotated as executed (P1 and P1b) with its result; E2 annotated as not executed, which keeps it the only untested C05 path.
+- **Reconciled, probe records:** RC0.1-P1 marked superseded by P1b; RC0.1-P3 decision section rewritten to record that its "parked" framing is superseded by P4/P5 while its measurements stand.
+- **Reconciled, indexes:** V5.2-STATUS and backlog README rows updated for C16, C17, and added RC0.1.
+- **Added:** `evaluation/results/RC0.1.md` (phase closeout) and `Archive/Handoffs/SESSION-HANDOFF-2026-12-01.md` (fresh-session handoff).
+- **Finding unchanged:** no payload change was justified by any probe; V5.2-RC1 stays experimental, Ready with limitations.
+- **Boundary:** no payload or application change, no tag, no publication.

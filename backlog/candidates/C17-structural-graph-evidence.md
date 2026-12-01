@@ -149,8 +149,9 @@ Stop and park if:
 
 ## Next safe action
 
-Run the preregistered retrospective probe after explicit approval of the tool install. No payload,
-hook, always-on, or artifact change is authorized by this record.
+Nothing pending. All three probes are complete and the capability is **not adopted**; see the
+consolidated disposition and the parked P6 follow-up at the end of this record. Reopen only on a real
+contract-breaking change or a demonstrated need for cross-language impact auditing.
 
 ## Probe result — RC0.1-P3 (2026-11-30)
 
@@ -179,9 +180,8 @@ Operational finding:
   staleness check proposed earlier is not possible from the artifact. The safe pattern is to rebuild
   per commit (~2.4 s) rather than trust a cached graph.
 
-Disposition: **parked**. Revisit only for a contract-breaking change — rename, removal, or
-signature/semantic change where dependents must be updated. That is the case where reverse
- dependency traversal should pay for itself and the case this sample did not contain.
+Disposition after P3: **parked pending a contract-breaking case**. Superseded by the second and third
+probes below; see the consolidated disposition at the end of this record.
 
 Tool status: installed at user level only; no hooks, no Pi extension, no always-on block, no committed
 artifacts. Retained for further exploration.
@@ -259,10 +259,41 @@ Operational rules established:
 - report god-node membership as a separate exposure warning, not as a radius;
 - keep grep for aliases/annotations and for the frontend.
 
-Disposition: **not adopted**, but the capability is real as a *within-language* 10-file starting map.
-The honest framing is "here is the backend surface this change touches", not "complete impact
-analysis".
+## Consolidated disposition — 2026-12-01
 
-Disposition: **not adopted.** The capability is real for the rename/move/delete case and would justify
-an opt-in, read-only pre-change check if such work becomes frequent. It does not justify a hook, an
-always-on block, a payload change, or use as a change-surface predictor.
+**Not adopted.** Three probes produced one clear capability and three hard limits.
+
+| Question | Answer |
+|---|---|
+| Rename / move / delete a function or method | **complete** — 13/13 break sites, plus indirect consumers |
+| A small within-language map of a change surface | **yes** — depth 1 from the change entry point, 10 files, 0.63 touch coverage |
+| Type aliases and annotations | modelled as per-file nodes; query with a qualified id, or grep |
+| Frontend reach from a backend seed | **none** — 0 cross-language edges |
+| Change-surface prediction for additive work | **no** — reverse traversal answers breakage, not edits |
+| Depth 2 or god-module seeding | uninformative — 67 files, relevance 0.13 |
+
+What the tool is good for, in one line: **enumerating consumers before a contract-breaking change, and
+producing a small backend map of what a change touches** — not complete impact analysis, and never a
+substitute for tests, gates, or review.
+
+No payload change, hook, always-on block, or committed artifact is justified by any of the three probes.
+The tool remains installed at user level and is removable with `uv tool uninstall graphifyy`.
+
+## Parked follow-up — P6, frontend reach
+
+The dominant measured gap is the API boundary: 0 edges between backend and frontend, while frontend was
+the larger share of touch (7.8 files per run versus 4.6 backend source).
+
+The chain already exists in the repository, just not in the graph:
+
+```
+backend route  ->  openapi.json  ->  frontend/src/client/*.gen.ts  ->  frontend callers
+```
+
+The generated client carries 343 nodes and 919 inbound edges from frontend callers, but no edge back to
+the route that produces the schema. A V5-native bridge could synthesise that link outside graphify
+(statically, from `openapi.json` operation ids plus the generated client's exported function names).
+
+Status: **parked, not designed.** It would need its own preregistration, and it is only worth doing if
+full-stack change auditing becomes a real recurring need. Recorded here so the idea survives without
+implying authority.

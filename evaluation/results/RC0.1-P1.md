@@ -1,7 +1,9 @@
 # RC0.1-P1 — Trigger and procedure-card probe
 
 - **Date:** 2026-11-30
-- **Status:** completed; weak positive signal, not a benefit proof.
+- **Status:** completed; weak positive signal, not a benefit proof. **Superseded by
+  [`RC0.1-P1b.md`](RC0.1-P1b.md)**, which repeated the comparison with a fresh session per arm; P1's
+  shared-session confound is why its signal was weak.
 - **Plan:** [`../plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md`](../plans/RC0.1-P1-TRIGGER-PROCEDURE-PROBE.md)
 - **Experiment:** [`../experiments/RC0.1-P1/manifest.json`](../experiments/RC0.1-P1/manifest.json)
 - **Workspace:** `/home/peet/Projects/AlphaProject`

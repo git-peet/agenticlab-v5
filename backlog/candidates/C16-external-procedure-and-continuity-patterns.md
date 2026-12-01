@@ -1,6 +1,6 @@
 # V52-C16 — External procedure and continuity patterns for RC0.1
 
-**Status:** `framed` — external review complete; no implementation selected.
+**Status:** `framed, parked` — external review complete; P1/P1b/P2 executed; no implementation selected.
 
 **Implementation readiness:** **Not ready for payload implementation.** A small workspace-overlay
 prototype is possible under explicit approval. Nothing here changes the clean payload by default.
@@ -211,6 +211,6 @@ Stop and park if:
 
 ## Next safe action
 
-P1b and P2 are complete. Park further RC0.1 prototyping unless new real work shows a repeated
-trigger-format or continuity problem. Payload changes, P3, bulk record rewrites, publication, and
-tag remain unauthorized.
+P1, P1b, and P2 are complete; RC0.1 prototyping for this candidate is parked. Reopen only when real work
+shows repeated procedure re-derivation, repeated trigger collisions, or painful interruption/recovery.
+Payload changes, bulk record rewrites, publication, and tag remain unauthorized.

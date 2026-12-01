@@ -56,7 +56,7 @@ Status, priority, dependencies, and authorization are separate. A high-interest 
 | V52-C13 | Bounded knowledge query shaping and retrieval preflight | candidate | R1 showed repeated broad-query misses; prefer prompt/record guidance first, then consider a bounded preflight or C12 A/B only with evidence | [C13](candidates/C13-bounded-knowledge-query-shaping.md) |
 | V52-C14 | Minimally viable, governance-safe V5 release | complete | RC1 boundary, capability matrix, acceptance suite, and user-facing docs delivered; rating is Ready with limitations | [C14](candidates/C14-minimally-viable-release.md) |
 | V52-C15 | Modern agentic capability frontier | reviewed, parked | Pbis2 and V4 evidence reviewed; no frontier capability selected | [C15](candidates/C15-modern-agentic-capability-frontier.md) |
-| V52-C16 | External procedure and continuity patterns for RC0.1 | framed, parked | Two external skill/identity projects reviewed; trigger-bearing records and one procedure card are the only RC0.1 prototype candidates | [C16](candidates/C16-external-procedure-and-continuity-patterns.md) |
+| V52-C16 | External procedure and continuity patterns for RC0.1 | framed, parked | Two external skill/identity projects reviewed; P1/P1b/P2 executed; procedure card gave one moderate positive datapoint | [C16](candidates/C16-external-procedure-and-continuity-patterns.md) |
 | V52-C17 | Structural graph evidence for planning | candidate, not adopted | graphify probed three times: complete rename break-site coverage (13/13); depth-1 bidirectional ring is a useful 10-file backend map (0.63 touch coverage) but has zero frontend reach | [C17](candidates/C17-structural-graph-evidence.md) |
 
 ### Working design-review guide (not implementation priority)

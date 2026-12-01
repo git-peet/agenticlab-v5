@@ -96,6 +96,18 @@ These are not authorized implementations. Each needs its own preregistration.
 - C05 and C06 remain candidates, with E1/E2 as the only evidence paths that could reopen them.
 - C09 remains parked for further decision-support work.
 
+## E1/E2 status — updated 2026-12-01
+
+**E1 was executed** as RC0.1-P1 and RC0.1-P1b, using a workspace-local procedure card for the isolated
+validation workflow rather than a broader procedure pack. Result: a weak positive signal in P1 (shared
+session confounded it) and a **moderate positive signal** in P1b, where fresh sessions and an identical
+task showed 20 fewer tool calls and 1.23M fewer tokens in the card arm. See
+[`RC0.1-P1.md`](RC0.1-P1.md) and [`RC0.1-P1b.md`](RC0.1-P1b.md). The procedure card itself survives as a
+workspace-local record; no payload format change was justified.
+
+**E2 was not executed.** The continuity/interruption recovery probe is still unstarted. It remains the
+only untested evidence path for C05.
+
 ## Boundary
 
 This review changed documentation only. No clean payload revision, runtime mechanism, application
