@@ -4134,3 +4134,17 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Also established:** per-domain builds would not help; they would produce two disconnected maps instead of one map with a gap. The bridge is derivable from `openapi.json` -> `sdk.gen.ts` -> frontend callers, which is the parked P6 idea.
 - **Docs:** corrected `evaluation/results/RC0.1-P3.md`, `evaluation/results/RC0.1-P5.md`, and `backlog/candidates/C17-structural-graph-evidence.md`.
 - **Boundary:** documentation only; no payload change, no push authorized.
+
+
+### V5-20261201-113 — C18 framed: contract-change surface check
+
+- **Recorded:** 2026-12-01T09:05:26+01:00
+- **Type:** Candidate creation
+- **Status:** C18 framed; nothing implemented or authorized.
+- **Why separate from C17:** the durable idea is "verify consumers before a contract-breaking change", not "use graphify". C17 stays the tool evaluation and remains not adopted; C18 holds the concept so it can be selected on its own merits and satisfied by any instrument, including grep alone.
+- **Trigger model:** fire on change kind (rename, move, delete, signature change, module split), never on phase. Additive work is explicitly excluded, because all ten RC0.1 sample runs were additive and nothing downstream broke.
+- **Evidence carried over:** P4 - 13/13 break sites plus four indirect consumers the suite and grep could not surface; P5 - a depth-1 ring is a 10-file starting map at 0.63 backend-source coverage; aliases need a qualified id; no structural tool crosses backend-to-frontend HTTP.
+- **Implementation options:** A (procedure record, no code) and C (external helper script) recommended first; B (`/plan --surface`) touches the payload and must wait for evidence.
+- **Success measure:** whether the consumer list contains a file the test suite would not have surfaced, observed on real work rather than a synthetic probe.
+- **Docs:** added `backlog/candidates/C18-contract-change-surface-check.md`; updated backlog README and V5.2-STATUS.
+- **Boundary:** no payload change, no procedure record created, no probe run, no push authorized.
