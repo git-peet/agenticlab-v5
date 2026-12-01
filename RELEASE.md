@@ -1,9 +1,12 @@
 # AgenticLab V5.2 — Release Note
 
-**Release label:** `V5.2-RC1 — experimental`
-**Date:** 2026-11-27
+**Release label:** `V5.2.0 — stable baseline`
+**Date:** 2026-12-01 (promoted from `V5.2-RC1`, first published 2026-11-27)
 **Payload revision:** `c8c00c0`
-**Status:** Experimental release candidate. Not a stable product release.
+**Status:** Stable baseline, frozen. Further payload changes require a new revision.
+
+"Stable" here means **frozen and supported as-is**, not *proven beneficial*. The limitations below are
+unchanged by promotion, and the payload makes no demonstrated claim of advantage over plain agent use.
 
 ## What this is
 
@@ -50,7 +53,8 @@ productivity, safety superiority, or stable release readiness.
 
 ## What it cannot claim
 
-- It is not a stable product release.
+- It is not a product, and stable does not mean validated: no controlled comparison has shown
+  advantage over plain agent use.
 - It is not an OS sandbox or shell parser.
 - It does not deterministically intercept every commit, push, install, network, migration, or
   destructive action.
@@ -128,3 +132,21 @@ RC1 is **parked** if sustained use shows no difference from plain agent use, or 
 
 Until one of those happens, no new mechanism is justified by this release, and porting is decided
 row-by-row in [`PORT-INVENTORY.md`](PORT-INVENTORY.md).
+
+### Promotion record — 2026-12-01
+
+Promoted to stable on operator judgement. Scored honestly against the criteria:
+
+| Criterion | Status |
+|---|---|
+| Sustained real delivery work | **Met** — 10 bounded delivery tasks across Pbis2, P3-1, and RC0.1; 594 tool calls, 5,222 s in Pbis2 alone |
+| No task-breaking gate event | **Met** — 17 gate blocks across the phase, every one recoverable; none abandoned a task |
+| A mechanism demonstrably prevented a mistake | **Partly met** — RC0.1-P1b's knowledge card arm avoided a test-design correction the baseline needed, and used 20 fewer tool calls. That is one instance, not a pattern |
+| Friction judged acceptable | **Met** — operator reported no noticeable friction versus plain use |
+
+The third criterion is the weak one. It is met by a single observation, and no case exists where a gate
+caught a real error rather than an under-specified approval. Promotion accepts that thinness deliberately:
+the label describes stability of the artifact, not strength of the evidence.
+
+Three evidence rounds after Pbis2 (RC0.1's six probes, RC0.2's three tests, the C03 port audit) added no
+mechanism that cleared the port bar.

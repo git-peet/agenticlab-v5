@@ -4199,3 +4199,15 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Drift audit:** AlphaProject's payload copy is byte-identical to `c8c00c0` across all 27 payload files; its policy differs only by workspace `project`/`scope`; `.pi` wiring is the standard five prompts plus one extension. Nothing in the workspace needs porting. One stray dev file (`adapters/pi/tests/c03-smoke-test.mjs`) is present but not payload-owned; noted, not actioned.
 - **Entry point:** `V5.2-STATUS.md` now opens with a three-paragraph state summary naming the single open decision, so the project can be picked up without reading candidate records.
 - **Boundary:** no payload change, no tag, no publication.
+
+
+### V5-20261201-118 — V5.2.0 promoted to stable
+
+- **Recorded:** 2026-12-01T10:11:30+01:00
+- **Type:** Release state change
+- **Status:** RC1 promoted to **`V5.2.0 — stable baseline`** at payload `c8c00c0`. No payload change.
+- **Meaning recorded explicitly:** stable means *frozen and supported as-is*, not *proven beneficial*. The limitations are unchanged and the release note says so.
+- **Criteria scored honestly:** sustained delivery work met (10 tasks); no task-breaking gate event met (17 recoverable blocks); friction acceptable met (operator judgement); "a mechanism demonstrably prevented a mistake" only **partly met** — one instance, RC0.1-P1b's card arm avoiding a test-design correction. Promotion accepts that thinness deliberately rather than reshaping the criteria to fit.
+- **Docs:** `RELEASE.md` relabelled with a promotion record; `V5.2-STATUS.md` read-first rewritten (no open decisions); `RELEASE-CANDIDATE-001.md` keeps its Ready-with-limitations rating and notes the thin criterion; C14 marked released; backlog README row updated; capability matrix wording updated; `RC0.1.md` and `RC-SUFFICIENCY-REVIEW-001.md` annotated as superseded rather than rewritten.
+- **Left as history:** DEV-LOG entries from the RC period are append-only and stay as written.
+- **Boundary:** no payload change, no tag created, no publication or announcement.

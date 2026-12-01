@@ -1,6 +1,6 @@
 # V52-C14 — Minimally viable, governance-safe V5 release
 
-**Status:** `complete` — RC1 release-readiness package delivered; rating is Ready with limitations.
+**Status:** `complete` — RC1 released as **V5.2.0 stable baseline** on 2026-12-01; rating Ready with limitations.
 
 **Implementation readiness:** **Complete for the experimental RC boundary.** The clean payload is an experimental working baseline with coherent governance principles and narrow deterministic enforcement. It is not a stable product release. This record defined the smallest release path without adding new governance machinery.
 

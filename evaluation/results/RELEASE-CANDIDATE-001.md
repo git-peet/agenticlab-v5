@@ -124,6 +124,11 @@ lab DB reached `a5f9c2d7b143` and the user confirmed triage worked.
 
 Use the rating **Ready with limitations**.
 
+**Promoted to stable on 2026-12-01.** The rating is unchanged — promotion records that the artifact is
+frozen and supported, not that its limitations were resolved. Scored against the promotion criteria, the
+third (a mechanism demonstrably preventing a mistake) is met by a single observation, and that thinness is
+recorded deliberately in [`../../RELEASE.md`](../../RELEASE.md#promotion-record--2026-12-01).
+
 Allowed release claim:
 
 > V5.2 has a governance-safe experimental payload baseline with scoped memory, initialization/refresh, opt-in delivery workflows, and narrow deterministic safety controls. It is not a stable product release and does not claim general productivity or safety superiority over plain Pi.

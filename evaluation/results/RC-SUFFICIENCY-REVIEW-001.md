@@ -4,6 +4,7 @@
 - **Plan:** [`../plans/RC-SUFFICIENCY-REVIEW-001.md`](../plans/RC-SUFFICIENCY-REVIEW-001.md)
 - **Decision:** no RC scope change, no payload change, no stable promotion.
 - **Rating:** `V5.2-RC1 — experimental / Ready with limitations` remains correct.
+  *Superseded 2026-12-01: promoted to `V5.2.0 — stable baseline`; the rating is unchanged.*
 
 ## Summary
 

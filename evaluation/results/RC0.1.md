@@ -57,6 +57,7 @@ not as an authorized project.
 - No committed graph artifacts.
 - No bulk rewrite of knowledge records.
 - No release-state change: **V5.2-RC1 remains experimental, Ready with limitations.**
+  *Superseded 2026-12-01: promoted to `V5.2.0 — stable baseline`; the rating is unchanged.*
 
 ## Cost and hygiene
 
