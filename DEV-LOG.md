@@ -4092,3 +4092,19 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Plan:** added `evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md` and manifest. P5 measures ring coverage against what the agent actually read and changed (tool-call paths from session logs) plus a ring-relevance ratio as the noise counterweight.
 - **Docs:** correction appended to `evaluation/results/RC0.1-P4.md`; C17 corrected.
 - **Boundary:** no execution, no payload change, no push authorized.
+
+
+### V5-20261128-110 — RC0.1-P5 result: bidirectional ring works at depth 1, dies at the language boundary
+
+- **Recorded:** 2026-12-01T06:55:35+01:00
+- **Type:** External capability probe result
+- **Status:** P5 complete; C17 stays not-adopted but on corrected evidence.
+- **Method correction:** P3/P4 used `affected` only (reverse, downstream). P5 used `query --seed` (bidirectional, transitive) and measured against the files the agent actually touched, extracted from Pi session tool calls.
+- **Radius is decisive:** depth 1 from the router seed gives a **10-file** ring (4% of repo); adding `models.py` as a seed inflates it to 41-45; depth 2 converges to 65-67 files with ring relevance dropping from ~0.25 to ~0.13. Depth 2 converges on the god node and stops discriminating.
+- **Coverage:** mean 0.63 of backend-source touched files, at a 10-file ring. Reached 1.000 on the four runs whose work stayed inside existing files; low where runs created new modules (a pre-change graph cannot contain files the work creates).
+- **Boundary dominates:** frontend coverage 0 in all ten runs, while frontend was the larger share of touch (7.8 files per run vs 4.6 backend). Cause: 0 backend-frontend edges; the generated client has 919 inbound edges but none back to the defining route.
+- **Operational rules:** seed from the entry point not a god module; use depth 1; treat god-node membership as a separate exposure warning; keep grep for aliases and the frontend.
+- **Disposition:** not adopted. The honest framing is "here is the backend surface this change touches" (10 files), not "complete impact analysis".
+- **Caveat:** touch-set extraction is heuristic (paths mostly inside bash commands), 10 runs, one stack, all additive or contained.
+- **Docs:** added `evaluation/results/RC0.1-P5.md` and three metrics CSVs; updated C17, backlog README, V5.2-STATUS.
+- **Boundary:** no push, tag, or publication authorized.

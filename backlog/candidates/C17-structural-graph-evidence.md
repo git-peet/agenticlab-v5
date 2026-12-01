@@ -1,6 +1,6 @@
 # V52-C17 — Structural graph evidence for planning
 
-**Status:** `candidate` — two probes plus one correction. Confirmed for function/method renames; alias queries require qualified ids. Third probe preregistered for bidirectional neighbourhoods. Not adopted.
+**Status:** `candidate` — three probes complete. Rename break-site coverage is complete; bidirectional rings work at depth 1 within a language and are silent across the API boundary. Not adopted.
 
 **Implementation readiness:** **Evaluation only.** Nothing here authorizes a payload change, a hook
 install, an always-on instruction block, or a committed graph artifact. Execution of any probe
@@ -213,7 +213,7 @@ Alias case — **corrected after inspecting the artifact**:
 - the real limitation is **node fragmentation**: one alias node per file, with edges attached to the
   using functions, so there is no single origin for "this alias and all users". Query per file or grep.
 
-Method limitation of both probes:
+Method limitation of P3 and P4:
 
 - only `affected` (reverse, downstream-only) was exercised. `explain X` returns bidirectional
   neighbours with `EXTRACTED`/`INFERRED` confidence, and `query --seed <file> --depth N` returns a
@@ -222,6 +222,46 @@ Method limitation of both probes:
   [`../../evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md`](../../evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md).
 - backend ↔ frontend edges: **0** in the artifact. The generated client carries 343 nodes and 919
   inbound edges from frontend callers, but no edge back to the backend route that produces the schema.
+
+
+## Third probe — bidirectional neighbourhood (2026-11-30)
+
+Full detail: [`../../evaluation/results/RC0.1-P5.md`](../../evaluation/results/RC0.1-P5.md).
+
+P3 and P4 used `affected` only (reverse, downstream). P5 used `query --seed` (bidirectional,
+transitive) and measured the ring against the files the agent actually touched, extracted from
+session tool calls.
+
+Radius is the decisive parameter:
+
+| Query | Ring | Share of repo | Relevance |
+|---|---:|---:|---:|
+| depth 1, router seed | **10** | 4% | 0.20-0.30 |
+| depth 1, `models.py` also seeded | 41-45 | 17% | 0.10-0.39 |
+| depth 2 | 65-67 | 27% | 0.03-0.33 |
+
+At depth 1 from the router the ring is exactly the feature surface: `deps.py`, `api/main.py`,
+`models.py`, `tags.py`, `triage.py`, `triage_history.py`, `conversation_import.py`, `audit.py`, the
+router, and its test module.
+
+Coverage of backend-source files the agent touched: **mean 0.63** at a ring of 10 files. It reached
+**1.000** on the four runs whose work stayed inside existing backend files, and was low where runs
+created new modules.
+
+Frontend coverage: **0** in all ten runs, while frontend was the larger share of touch (7.8 files per
+run versus 4.6 backend source). Cause: 0 backend-frontend edges; the generated client has 919 inbound
+edges but none back to the defining route.
+
+Operational rules established:
+
+- seed from the change entry point, never from a god module (`models.py` inflates 10 -> 41-45);
+- use depth 1; depth 2 converges on the god node and relevance halves;
+- report god-node membership as a separate exposure warning, not as a radius;
+- keep grep for aliases/annotations and for the frontend.
+
+Disposition: **not adopted**, but the capability is real as a *within-language* 10-file starting map.
+The honest framing is "here is the backend surface this change touches", not "complete impact
+analysis".
 
 Disposition: **not adopted.** The capability is real for the rename/move/delete case and would justify
 an opt-in, read-only pre-change check if such work becomes frequent. It does not justify a hook, an

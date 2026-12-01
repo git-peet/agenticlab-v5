@@ -1,0 +1,11 @@
+run_id,ring,touch,touch_backend_src,ring_cov_backend_src,touch_frontend,touch_tests,frontend_in_ring
+P2-1,10,35,11,0.273,12,6,False
+P2-2,10,46,12,0.333,22,5,False
+P2-3,10,18,2,1.0,13,1,False
+P2-4,10,11,4,0.75,4,1,False
+P2-5,10,18,7,0.429,7,2,False
+P2-6,10,10,2,1.0,4,2,False
+P2-7,10,12,4,0.5,6,0,False
+P3-1,15,8,1,0.0,4,1,False
+P1-A,10,8,1,1.0,3,1,False
+P1-B,10,9,2,1.0,3,1,False
