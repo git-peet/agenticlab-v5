@@ -4241,3 +4241,13 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Fix (deferred):** add `"test"` and `"["` to `SHELL_CANNOT_WRITE_COMMANDS`; neither can write. Alternatively move the blanket `mentionsKnowledge` return below the token-level read-only carve-out. Either is small, but the payload is frozen at `v5.2.0`, so this requires a new revision.
 - **Impact:** cosmetic for correctness — the preflight resolves correctly — but it is first-run friction in every new workspace, and it invites the agent to improvise around a gate, which is the exact behaviour the payload exists to prevent.
 - **Status:** recorded, not fixed. Revisit when a payload revision is next opened for another reason.
+
+
+### V5-20261201-122 — Defect fix scheduled, not applied
+
+- **Recorded:** 2026-12-01T15:17:47+01:00
+- **Decision:** the `test -e` exemption defect stays unfixed in `v5.2.0`. It is written up as the first item of the next payload revision rather than reopening a release declared frozen hours earlier.
+- **Why defer:** no incorrect outcome; it only affects first-run initialization, which is rare; and fixing the repository would not help the workspace being initialized now, since every workspace holds its own payload copy and would need a separately approved `/refresh-payload`.
+- **Prepared:** `backlog/defects/v5.2.0-initialize-test-e-exemption.md` contains the cause, the exact fix (add `test` and `[` to `SHELL_CANNOT_WRITE_COMMANDS`), five test cases including two negative ones that must stay blocked, acceptance criteria, and the trigger to apply.
+- **Trigger to apply:** a second payload change arrives; or a new workspace needs initializing; or an operator tidy-up.
+- **Boundary:** no payload change, no staging, no tag.
