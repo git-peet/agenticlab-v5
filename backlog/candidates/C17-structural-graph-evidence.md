@@ -1,6 +1,6 @@
 # V52-C17 — Structural graph evidence for planning
 
-**Status:** `candidate` — two probes complete. Confirmed for function/method renames; blind to type aliases. Not adopted.
+**Status:** `candidate` — two probes plus one correction. Confirmed for function/method renames; alias queries require qualified ids. Third probe preregistered for bidirectional neighbourhoods. Not adopted.
 
 **Implementation readiness:** **Evaluation only.** Nothing here authorizes a payload change, a hook
 install, an always-on instruction block, or a committed graph artifact. Execution of any probe
@@ -203,11 +203,25 @@ Confirmed:
   requiring a fix-rerun loop for the rest;
 - names duplicated across files return `exit 3` (ambiguous) and need a qualified node id.
 
-Hard boundary:
+Alias case — **corrected after inspecting the artifact**:
 
-- module-level type aliases (`SessionDep`, `CurrentUser`) have **no graph node**. `affected "SessionDep"`
-  returns `No unique node match` (exit 4) and misses all ten consumers. Annotation changes cannot be
-  audited with this tool; grep is required alongside it.
+- the earlier claim that aliases have "no graph node" was wrong. There are 18 `SessionDep` nodes and 82
+  inbound `references` edges. `affected "SessionDep"` fails because the **label is non-unique**, not
+  because the alias is unmodelled.
+- qualified ids resolve correctly: `affected backend_app_api_routes_users_py_sessiondep` returns the
+  five consuming functions in that file.
+- the real limitation is **node fragmentation**: one alias node per file, with edges attached to the
+  using functions, so there is no single origin for "this alias and all users". Query per file or grep.
+
+Method limitation of both probes:
+
+- only `affected` (reverse, downstream-only) was exercised. `explain X` returns bidirectional
+  neighbours with `EXTRACTED`/`INFERRED` confidence, and `query --seed <file> --depth N` returns a
+  transitive bidirectional subgraph (321 nodes at depth 2 from `conversations.py`). Neither was used,
+  so the "up and downstream" question is still untested. See
+  [`../../evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md`](../../evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md).
+- backend ↔ frontend edges: **0** in the artifact. The generated client carries 343 nodes and 919
+  inbound edges from frontend callers, but no edge back to the backend route that produces the schema.
 
 Disposition: **not adopted.** The capability is real for the rename/move/delete case and would justify
 an opt-in, read-only pre-change check if such work becomes frequent. It does not justify a hook, an

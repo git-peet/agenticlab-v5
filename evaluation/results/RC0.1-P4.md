@@ -109,3 +109,41 @@ them. Two cheap commands, one complete picture.
 - No git hooks, no Pi extension, no always-on block, no committed graph artifacts.
 - No LLM extraction, no API key, no network beyond the pre-existing install.
 - No payload change; no publication or tag.
+
+---
+
+## Correction — 2026-11-30 (post-probe review)
+
+The alias section above is **wrong** and is retained only for audit. It concluded that
+`SessionDep` had "no graph node at all" and that the extractor was "blind to type aliases". Neither
+claim survives inspection of the graph itself.
+
+**What the artifact actually contains:**
+
+- 18 nodes labelled `SessionDep` and 6 labelled `CurrentUser`, one per file that mentions them, e.g.
+  `backend_app_api_deps_py_sessiondep`, `backend_app_api_routes_users_py_sessiondep`;
+- **82 inbound `references` edges** to alias nodes;
+- `affected "SessionDep"` fails with `No unique node match` because the **label is non-unique**, not
+  because the alias is unmodelled. The CLI is refusing an ambiguous name, which is correct behaviour.
+
+**Qualified ids resolve correctly:**
+
+```
+affected backend_app_api_deps_py_sessiondep          → get_current_user()
+affected backend_app_api_routes_users_py_sessiondep  → read_users(), create_user(),
+                                                        update_user_me(), update_password_me(),
+                                                        export_account_data()
+```
+
+**The real limitation is node fragmentation, not blindness.** Each file gets its own alias node, and
+the edges attach to the *functions* that use the alias rather than to a single origin. So there is no
+one node meaning "this alias and all of its users": you must query per file, or grep. That is a much
+narrower and more tractable defect than "the extractor cannot see annotations".
+
+**The function-case result stands:** `random_lower_string` recall 1.000, 13/13 break sites named, plus
+three indirect consumers. The `affected`-only method was sound for that symbol because its label is
+unique.
+
+**What this correction also reveals about the probe:** only one query shape (`affected`, reverse,
+downstream-only) was exercised. `explain` and `query --seed` provide bidirectional traversal and were
+never used; see [`RC0.1-P5`](../plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md).

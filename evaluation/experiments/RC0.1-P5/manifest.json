@@ -1,0 +1,51 @@
+{
+  "experiment": "RC0.1-P5",
+  "title": "Bidirectional neighbourhood as a planning input",
+  "status": "preregistered",
+  "source_candidate": "V52-C17",
+  "prior_probes": ["RC0.1-P3", "RC0.1-P4"],
+  "motivation": "P3 and P4 used affected (reverse, downstream-only). explain and query --seed give bidirectional traversal and were never used.",
+  "claim_under_test": "the bidirectional neighbourhood of the primary module covers what the agent actually touched, at a readable size",
+  "subject": {
+    "workspace": "/home/peet/Projects/AlphaProject",
+    "access": "read-only via scratch copy",
+    "commit": "bbe9f8b"
+  },
+  "tool": {
+    "name": "graphify",
+    "version": "0.9.124",
+    "mode": "code-only extraction, no LLM",
+    "queries": ["explain", "query --seed --depth 2", "affected", "cycles"],
+    "hooks_allowed": false,
+    "committed_artifacts_allowed": false
+  },
+  "runs": ["P2-1", "P2-2", "P2-3", "P2-4", "P2-5", "P2-6", "P2-7", "P3-1", "P1-A", "P1-B"],
+  "ground_truth": {
+    "change_set": "git show --name-only per run commit",
+    "touch_set": "repo paths in Pi session read args and bash commands within the run window",
+    "window": "preceding commit .. run commit, committer dates, filtered to AlphaProject sessions",
+    "touch_set_limitation": "path extraction from bash commands is heuristic; reported as such"
+  },
+  "measures": [
+    "coverage of touch set",
+    "coverage of change set",
+    "ring size and share of repo",
+    "relevance ratio of the ring",
+    "frontend coverage from a backend seed"
+  ],
+  "explicit_non_criteria": ["precision against change set alone"],
+  "stop_triggers": [
+    "ring is trivially the whole repository at depth 2",
+    "coverage no better than a directory listing",
+    "path extraction too noisy to support comparison",
+    "unapproved service, network, or dependency change"
+  ],
+  "non_goals": [
+    "renames or edits to project source",
+    "hooks",
+    "always-on instructions",
+    "LLM extraction",
+    "payload change",
+    "publication"
+  ]
+}

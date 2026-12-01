@@ -4079,3 +4079,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Disposition:** capability real for rename/move/delete of functions and methods; would justify an opt-in read-only pre-change check if that work becomes frequent. Companion grep is mandatory for aliases. No hook, no always-on block, no payload change, no use as a change-surface predictor.
 - **Docs:** added `evaluation/results/RC0.1-P4.md` and two metrics files; updated C17, backlog README, V5.2-STATUS.
 - **Boundary:** no push, tag, or publication authorized.
+
+
+### V5-20261128-109 — P4 correction and RC0.1-P5 preregistration
+
+- **Recorded:** 2026-12-01T06:39:13+01:00
+- **Type:** Result correction and experiment preregistration
+- **Status:** P4 alias conclusion corrected; P5 preregistered; not executed.
+- **Correction:** P4 claimed type aliases have no graph node. Wrong. The artifact holds 18 `SessionDep` nodes and 82 inbound `references` edges. `affected "SessionDep"` fails because the label is non-unique, not because the alias is unmodelled; qualified ids resolve correctly. The real defect is node fragmentation (one alias node per file, edges attached to the using functions), not extractor blindness. The function-rename result (13/13 recall) stands.
+- **Method limitation found:** both prior probes used only `affected` (reverse, downstream only). `explain X` returns bidirectional neighbours with EXTRACTED/INFERRED confidence; `query --seed <file> --depth 2` returns a transitive bidirectional subgraph (321 nodes from `conversations.py`). The "up and downstream" question was never tested.
+- **Also measured:** backend-to-frontend edges are 0; the generated client has 343 nodes and 919 inbound edges but no edge back to the defining route.
+- **Plan:** added `evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md` and manifest. P5 measures ring coverage against what the agent actually read and changed (tool-call paths from session logs) plus a ring-relevance ratio as the noise counterweight.
+- **Docs:** correction appended to `evaluation/results/RC0.1-P4.md`; C17 corrected.
+- **Boundary:** no execution, no payload change, no push authorized.
