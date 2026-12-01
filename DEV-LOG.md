@@ -4148,3 +4148,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Success measure:** whether the consumer list contains a file the test suite would not have surfaced, observed on real work rather than a synthetic probe.
 - **Docs:** added `backlog/candidates/C18-contract-change-surface-check.md`; updated backlog README and V5.2-STATUS.
 - **Boundary:** no payload change, no procedure record created, no probe run, no push authorized.
+
+
+### V5-20261201-114 — Port inventory created
+
+- **Recorded:** 2026-12-01T09:14:26+01:00
+- **Type:** New tracking document
+- **Status:** `PORT-INVENTORY.md` created and verified against payload `c8c00c0`.
+- **Why:** concepts are prototyped in delivery workspaces and evaluation far faster than the payload absorbs them, with no tracked delta. The gap surfaced when the procedure-card concept turned out to be absent from the payload while already active in AlphaProject.
+- **Verified delta:** the payload already has the `procedure` category (`knowledge-contract.md:15`), adapter category validation (`knowledge-capture-core.mjs:22`), the worked-example requirement for procedures (`knowledge-contract.md:33`), and a policy read trigger (`knowledgeReadTriggers`, default empty, enforced in `knowledge-write-gate.mjs:64` with fail-open after two blocks). It does **not** have a record-level `Load when` convention, the procedure-card anatomy, or any contract-change consumer check.
+- **Correction recorded:** an earlier check in conversation concluded the payload had no trigger concept. That was wrong: it has a policy path/term read trigger. The inventory distinguishes the two trigger styles and flags the precedence question if both are ever published.
+- **Rules encoded:** `Port? No` is the default; a port needs a bounded port to a disposable payload copy with diff review; rows re-verify when the payload revision changes; project-local content never ports.
+- **Docs:** added `PORT-INVENTORY.md`; linked from `V5.2-STATUS.md` and the session handoff; marked `C03-carry-to-clean-payload.md` historical with the new ledger named as the single source.
+- **Boundary:** no payload change, no prototype promotion, no push authorized.

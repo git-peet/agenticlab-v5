@@ -2,6 +2,10 @@
 
 **Status:** Updated against clean-payload `main` at `119705d` (working tree clean, seven commits ahead of `origin/main`; not pushed). The approved generic slices selected so far are committed locally. This inventory describes completion under that selected scope—not full feature parity with exp4. The audit note itself is a local, untracked file in AgenticLab-v5, not part of the clean payload.
 
+> **HISTORICAL (2026-12-01).** This exp4-era audit is pinned to payload `119705d` and scoped to
+> C03. Its classification vocabulary was adopted by [`PORT-INVENTORY.md`](PORT-INVENTORY.md), which is now
+> the single ledger. Do not update this file; record current state in the inventory instead.
+
 **Purpose:** Compare the current exp4 AgenticLab prototype with the generic, uninitialized clean payload; identify which differences are reusable, which belong only to calibration, and where an approved change would land before or after workspace initialization.
 
 ## Executive summary
