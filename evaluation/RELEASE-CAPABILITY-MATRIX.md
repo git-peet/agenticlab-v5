@@ -1,7 +1,7 @@
 # V5.2 Release Capability Matrix
 
 **Purpose:** Define what an experimental V5.2 release candidate may claim, and with what confidence.
-**Payload under review:** `c8c00c0`
+**Payload under review:** `67c0d33`
 **Maturity target:** governance-safe stable baseline (V5.2.0, formerly RC1), not a stable product release.
 **Authority:** [`../V5.2-STATUS.md`](../V5.2-STATUS.md), [`../V5.2-roadmap.md`](../V5.2-roadmap.md), [`../backlog/README.md`](../backlog/README.md), candidate records, and `DEV-LOG.md`.
 

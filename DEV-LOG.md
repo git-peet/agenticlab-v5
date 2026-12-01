@@ -4251,3 +4251,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Prepared:** `backlog/defects/v5.2.0-initialize-test-e-exemption.md` contains the cause, the exact fix (add `test` and `[` to `SHELL_CANNOT_WRITE_COMMANDS`), five test cases including two negative ones that must stay blocked, acceptance criteria, and the trigger to apply.
 - **Trigger to apply:** a second payload change arrives; or a new workspace needs initializing; or an operator tidy-up.
 - **Boundary:** no payload change, no staging, no tag.
+
+
+### V5-20261201-123 — v5.2.1: fix the initialize preflight defect in the payload
+
+- **Recorded:** 2026-12-01T15:34:45+01:00
+- **Type:** Payload maintenance release
+- **Status:** **payload changed** — `c8c00c0` -> `67c0d33`, tagged `v5.2.1` locally.
+- **Decision:** the operator rejected deferring the defect. A payload labelled stable should not carry a known first-run defect while local patches paper over it.
+- **Fix:** added `test` and `[` to `SHELL_CANNOT_WRITE_COMMANDS` in `adapters/pi/knowledge-write-policy.mjs`. Neither verb can write; redirection and trailing mutations stay blocked.
+- **Validation order:** staged in `C13-payload-stage` (branch `stage/v5.2.1`), tested there, then the identical file promoted to the payload. Payload test suite 53/53. Two new adversarial tests were added in `AgenticLab-tools/tests/payload/knowledge-friction-fixes.test.mjs`; the positive test **fails against `c8c00c0`** and passes against the fix, and the negative test passes on both, so the fix is covered rather than asserted.
+- **Root cause of the escape:** this is the first cold `initialize-workspace` run after `v5.2.0`. Delivery workspaces are refreshed, never initialized from zero, so the first-run path was unexercised by the delivery evidence that justified the stable label.
+- **Docs:** `RELEASE.md` relabelled V5.2.1 with a maintenance note; payload revision references updated in `V5.2-STATUS`, `V5.2-roadmap`, `backlog/README`, capability matrix and `PORT-INVENTORY`; defect record marked fixed with a proposed cold-initialization acceptance step. Historical probe results that reference `c8c00c0` were left as written.
+- **Boundary:** no other payload change; tag not pushed.

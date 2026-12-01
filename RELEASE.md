@@ -1,8 +1,8 @@
 # AgenticLab V5.2 — Release Note
 
-**Release label:** `V5.2.0 — stable baseline`
-**Date:** 2026-12-01 (promoted from `V5.2-RC1`, first published 2026-11-27)
-**Payload revision:** `c8c00c0` — tagged `v5.2.0` locally (not published)
+**Release label:** `V5.2.1 — stable baseline`
+**Date:** 2026-12-01 (V5.2.1; V5.2.0 promoted from `V5.2-RC1` the same day)
+**Payload revision:** `67c0d33` — tagged `v5.2.1` locally (not published)
 **Status:** Stable baseline, frozen. Further payload changes require a new revision.
 
 "Stable" here means **frozen and supported as-is**, not *proven beneficial*. The limitations below are
@@ -132,6 +132,23 @@ RC1 is **parked** if sustained use shows no difference from plain agent use, or 
 
 Until one of those happens, no new mechanism is justified by this release, and porting is decided
 row-by-row in [`PORT-INVENTORY.md`](PORT-INVENTORY.md).
+
+### Maintenance release — V5.2.1 (2026-12-01)
+
+One defect fix, no behavioural change elsewhere.
+
+**Fixed:** `initialize-workspace.md` permits a direct `test -e <exact path>` preflight check, but `test`
+and `[` were missing from the shell read-only verb set, so the knowledge-path gate blocked the
+initialization flow's own probes. Every fresh workspace hit it, and the agent had to improvise around a
+gate — the exact behaviour the payload exists to prevent.
+
+`test` and `[` cannot write a file; output redirection and trailing mutations remain blocked. Two
+adversarial tests were added, and both fail against `v5.2.0`, so the fix is covered rather than asserted.
+
+**Why it existed:** this is the first cold initialization attempted after `v5.2.0` was cut. Delivery
+workspaces had been *refreshed*, never initialized from zero, so the first-run path carried a latent
+defect that the delivery evidence could not have caught. Recorded as a validation gap in
+[`backlog/defects/v5.2.0-initialize-test-e-exemption.md`](backlog/defects/v5.2.0-initialize-test-e-exemption.md).
 
 ### Promotion record — 2026-12-01
 

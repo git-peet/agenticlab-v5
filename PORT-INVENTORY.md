@@ -1,6 +1,6 @@
 # PORT INVENTORY — what exists outside the clean payload
 
-**Status:** current. **Verified against clean payload `c8c00c0`** on 2026-12-01.
+**Status:** current. **Verified against clean payload `67c0d33`** on 2026-12-01.
 **Owner:** this repository. One ledger; do not create a second.
 
 ## What this is
@@ -99,7 +99,7 @@ the template with slots is contract guidance.
 
 ## Verified as already ported (C03 audit)
 
-Checked against `c8c00c0`; all seven C03 commits are ancestors of the current payload. Listed so these are
+Checked against `67c0d33`; all seven C03 commits are ancestors of the current payload. Listed so these are
 never re-ported:
 
 | C03 item | Evidence in payload |
@@ -115,7 +115,7 @@ never re-ported:
 ## Host coupling — known debt in the payload
 
 The payload separates host mechanics into `adapters/`, and its contract text is meant to be host-neutral.
-It isn't fully. Measured on `c8c00c0` across `brain/` and `prompts/`:
+It isn't fully. Measured on `67c0d33` across `brain/` and `prompts/`:
 
 | Token | Count | Verdict |
 |---|---:|---|
