@@ -4161,3 +4161,15 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Rules encoded:** `Port? No` is the default; a port needs a bounded port to a disposable payload copy with diff review; rows re-verify when the payload revision changes; project-local content never ports.
 - **Docs:** added `PORT-INVENTORY.md`; linked from `V5.2-STATUS.md` and the session handoff; marked `C03-carry-to-clean-payload.md` historical with the new ledger named as the single source.
 - **Boundary:** no payload change, no prototype promotion, no push authorized.
+
+
+### V5-20261201-115 — C03 audit outcome and port test added
+
+- **Recorded:** 2026-12-01T09:22:32+01:00
+- **Type:** Port ledger update and prior-audit disposition
+- **Status:** C03 inventory audited against payload `c8c00c0`; residuals carried forward.
+- **Verified ported:** all seven C03 commits (`bcd80d7`, `2e5c1b0`, `4f71221`, `9a4c671`, `0dd5b7a`, `ed6ecea`, `119705d`) are ancestors of the current payload, so the doc's "unpushed, seven ahead" status is obsolete. A8 metric hardening (allowlists/dedupe/recorded status), A10 filtered-only handoff clause (`plan.md:27`), and A9 (resolved by keeping `context_stop_rule_triggered`) are confirmed present.
+- **Residual dispositions:** C03-A3 superseded by the shipped C04 action-scope slice; C03-A4 moot because its motivation was exp4's guard, which the payload never had; C03-A2 and C03-A6 still undecided after 14 payload commits; C03-A13 local smoke test still hardcodes `/tmp/c03-test` but is gitignored and never ships.
+- **Added to `PORT-INVENTORY.md`:** an explicit port test ("method may ship; instance may not", with four obligations and the `payload-static.mjs` backstop), a verified-as-ported table to prevent re-porting, and six C03 residual rows.
+- **Corollary recorded:** procedure content never ports; procedure anatomy may.
+- **Boundary:** documentation only; no payload change, no push authorized.

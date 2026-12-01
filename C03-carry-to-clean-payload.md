@@ -5,6 +5,13 @@
 > **HISTORICAL (2026-12-01).** This exp4-era audit is pinned to payload `119705d` and scoped to
 > C03. Its classification vocabulary was adopted by [`PORT-INVENTORY.md`](PORT-INVENTORY.md), which is now
 > the single ledger. Do not update this file; record current state in the inventory instead.
+>
+> **Audit outcome (2026-12-01):** all seven commits in the decision boundary below are ancestors of
+> payload `c8c00c0`, so the "seven commits ahead of origin/main, nothing pushed" status is obsolete.
+> A8, A9, and A10 are verified present. Of the deferred rows, **A3 is superseded** by the C04
+> action-scope slice, **A4 is moot** (its motivation was exp4's guard, which the payload does not have),
+> and **A2 and A6 remain genuinely undecided** after 14 payload commits. A13's local smoke-test
+> hardcoding still stands. Six residual rows were carried into `PORT-INVENTORY.md`.
 
 **Purpose:** Compare the current exp4 AgenticLab prototype with the generic, uninitialized clean payload; identify which differences are reusable, which belong only to calibration, and where an approved change would land before or after workspace initialization.
 

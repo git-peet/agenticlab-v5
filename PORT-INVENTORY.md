@@ -41,6 +41,35 @@ payload must stay generic. This file is the delta, and the decision record for i
 4. **Project-local content never ports.** Procedure card *content* is project knowledge; procedure
    *anatomy* is contract guidance. Do not confuse the two.
 
+## Port test
+
+The payload is generic, uninitialized, and project-agnostic. Before any row can earn `Port? Yes`, it must
+pass this test:
+
+> **Method may ship; instance may not.**
+>
+> *Method* is how to decide, verify, or sequence — phrased so any consumer workspace can follow it.
+> *Instance* is a project's names, paths, commands, stack, or data. Instances never ship.
+
+Practical form of the question: **could this text sit in a Go monorepo or a Rails app without being
+wrong?** If it names a stack, a path, or a command, it is an instance.
+
+Four obligations that follow:
+
+1. **De-project the wording.** Strip project names, file paths, and commands. "Run the project's own
+   focused test command" ports; "run `backend/scripts/test-isolated.sh`" does not.
+2. **Degrade gracefully.** Generic guidance still assumes *something* exists — tests, a manifest, a
+   runner. Phrase it so a repository without that thing can follow it without being misled ("when
+   available", "if the project defines one").
+3. **Keep host mechanics in `adapters/`.** Contract text in `brain/` and `prompts/` must stay
+   host-neutral. Naming an adapter *contract* (`readKnowledgeRecords`) is acceptable; naming a host
+   *mechanism* is not. This line already has one known tension and should be watched, not widened.
+4. **Pass the mechanical check.** `release/checks/payload-static.mjs` rejects local identifiers and
+   absolute home paths in the payload. That is the objective backstop, not the whole test.
+
+Corollary for procedure cards: **content never ports, anatomy may.** The card body is project knowledge;
+the template with slots is contract guidance.
+
 ## Inventory
 
 | Item | Lives now | Class | Evidence | In payload? | Port? | Condition to change |
@@ -55,6 +84,27 @@ payload must stay generic. This file is the delta, and the decision record for i
 | Frontend bridge, `openapi` → client → callers (P6) | idea only | `dev-only` | chain verified derivable; not built | **no** | **No, never** | — |
 | `safe-validation-isolated-and-disposable` card content | AlphaProject record | `project-local` | RC0.1-P1/P1b | **no** | **never** | — |
 | RC0.1 probe plans, results, metrics | `evaluation/` | `dev-only` | this repository | **no** | **No, never** | — |
+| C03-A2 plan preflight module | exp4 only | `payload-code` | deferred at `119705d`; still absent after 14 payload commits | **no** | **No** | needs project-agnostic checks separated from evaluation logic, and a demonstrated need |
+| C03-A3 workflow/shell guard | exp4 only | `payload-code` | **superseded** — the C04 action-scope slice now enforces checkpoint-derived exact scope deterministically | **no** | **No** | close as superseded; reopen only on a demonstrated bypass |
+| C03-A4 read-only listing during `/plan` | exp4 only | `payload-prompt` | **moot** — its motivation was exp4's guard blocking listings; the payload has no guard and real `/plan` runs list freely | **partial** | **No** | close |
+| C03-A6 context-source selector | exp4 only | `payload-code` + prompt | deferred; prompt-only context selection shipped instead | **no** | **No** | only if real work shows inconsistent source selection |
+| C03-A11 validation-target discovery | exp4 only | `payload-prompt` | generic guidance only; no hardcoded test paths | **partial** | **No** | only on repeated real friction |
+| C03-A13 `c03-smoke-test.mjs` | payload working tree, **gitignored** | `dev-only` | tracked tests: 0; local file still hardcodes `/tmp/c03-test` | **no, not shipped** | **No** | make relocatable if the smoke test is ever reused |
+
+## Verified as already ported (C03 audit)
+
+Checked against `c8c00c0`; all seven C03 commits are ancestors of the current payload. Listed so these are
+never re-ported:
+
+| C03 item | Evidence in payload |
+|---|---|
+| A8 metric hardening (`bcd80d7`) | `adapters/pi/knowledge-capture-metrics.mjs` — event/source/outcome allowlists, dedupe, `recorded` status |
+| A10 filtered-only handoff clause (`4f71221`) | `prompts/delivery/plan.md:27` — complete `filtered`, count 0, `filteredCount` equals list length, reasons must match scope |
+| A9 stop-rule naming | resolved by **keeping** `context_stop_rule_triggered`; `context_stop_rule_evaluated` deliberately absent |
+| A1, A12, A14 (eval card, card protocol, exp4 data) | correctly absent |
+| Init bounding and handoff (`0dd5b7a`, `119705d`) | `prompts/system/initialize-workspace.md` — preview-only turn, no mutation, partial/complete-state handling |
+| Prompt-only context selection (`2e5c1b0`) | `prompts/delivery/plan.md:64`, `implement.md:22` — metric recorder plus stop rule, no selector |
+| Staging/metrics defaults (`ed6ecea`) | `config/knowledge-capture-policy.template.json` — both `true` |
 
 ## Interaction worth watching
 
