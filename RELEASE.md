@@ -2,7 +2,7 @@
 
 **Release label:** `V5.2.0 — stable baseline`
 **Date:** 2026-12-01 (promoted from `V5.2-RC1`, first published 2026-11-27)
-**Payload revision:** `c8c00c0`
+**Payload revision:** `c8c00c0` — tagged `v5.2.0` locally (not published)
 **Status:** Stable baseline, frozen. Further payload changes require a new revision.
 
 "Stable" here means **frozen and supported as-is**, not *proven beneficial*. The limitations below are

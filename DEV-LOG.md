@@ -4211,3 +4211,13 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Docs:** `RELEASE.md` relabelled with a promotion record; `V5.2-STATUS.md` read-first rewritten (no open decisions); `RELEASE-CANDIDATE-001.md` keeps its Ready-with-limitations rating and notes the thin criterion; C14 marked released; backlog README row updated; capability matrix wording updated; `RC0.1.md` and `RC-SUFFICIENCY-REVIEW-001.md` annotated as superseded rather than rewritten.
 - **Left as history:** DEV-LOG entries from the RC period are append-only and stay as written.
 - **Boundary:** no payload change, no tag created, no publication or announcement.
+
+
+### V5-20261201-119 — Local release tag created
+
+- **Recorded:** 2026-12-01T10:16:25+01:00
+- **Type:** Release marker
+- **Status:** annotated tag `v5.2.0` created on the payload at `c8c00c0`; **not pushed**.
+- **Why local only:** `git-peet/clean-payload` is public, so a pushed tag is a public release name. That stays a separate decision; the local tag already gives an unmoving reference for verification.
+- **Open item:** the public payload has **no LICENSE file**. Whether the payload is meant to be reusable, and under what terms, is undecided. Recorded here so it is not discovered by a stranger first.
+- **Boundary:** no payload change, no tag push, no announcement.
