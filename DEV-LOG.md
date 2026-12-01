@@ -4123,3 +4123,14 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Added:** `evaluation/results/RC0.1.md` (phase closeout) and `Archive/Handoffs/SESSION-HANDOFF-2026-12-01.md` (fresh-session handoff).
 - **Finding unchanged:** no payload change was justified by any probe; V5.2-RC1 stays experimental, Ready with limitations.
 - **Boundary:** no payload or application change, no tag, no publication.
+
+
+### V5-20261201-112 — Correct the frontend-boundary wording in RC0.1 records
+
+- **Recorded:** 2026-12-01T08:59:01+01:00
+- **Type:** Documentation correction
+- **Status:** corrected; no change to measurements or disposition.
+- **Why:** three records described the frontend as a "separate graph", which reads as "not extracted". A rebuild at the repo root shows the frontend **is** in the graph with 1,133 nodes versus 809 backend, and `conversations.tsx` alone carries 54 outbound edges to sibling components. The actual absence is **0 crossing edges in both directions**, because graphify has no HTTP extractor: OpenAPI is only a generated-file skip marker, route nodes exist only for Dart and Razor navigation, and the TypeScript extractor models no fetch/axios calls.
+- **Also established:** per-domain builds would not help; they would produce two disconnected maps instead of one map with a gap. The bridge is derivable from `openapi.json` -> `sdk.gen.ts` -> frontend callers, which is the parked P6 idea.
+- **Docs:** corrected `evaluation/results/RC0.1-P3.md`, `evaluation/results/RC0.1-P5.md`, and `backlog/candidates/C17-structural-graph-evidence.md`.
+- **Boundary:** documentation only; no payload change, no push authorized.

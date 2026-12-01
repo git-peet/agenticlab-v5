@@ -220,8 +220,10 @@ Method limitation of P3 and P4:
   transitive bidirectional subgraph (321 nodes at depth 2 from `conversations.py`). Neither was used,
   so the "up and downstream" question is still untested. See
   [`../../evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md`](../../evaluation/plans/RC0.1-P5-BIDIRECTIONAL-NEIGHBOURHOOD.md).
-- backend ↔ frontend edges: **0** in the artifact. The generated client carries 343 nodes and 919
-  inbound edges from frontend callers, but no edge back to the backend route that produces the schema.
+- backend ↔ frontend edges: **0** in both directions, while the frontend itself is present and dense
+  (1,133 nodes versus 809 backend; the generated client receives 919 inbound edges from frontend
+  callers). graphify has no HTTP extractor, so the API boundary is invisible regardless of how the graph
+  is scoped. Per-domain builds would yield two disconnected maps, not a bridged one.
 
 
 ## Third probe — bidirectional neighbourhood (2026-11-30)

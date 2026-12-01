@@ -81,12 +81,16 @@ A graph built before the work cannot contain files the work creates. That is not
 ## The boundary that dominates
 
 **Frontend touch coverage: 0 across all ten runs.** Mean 7.8 frontend files touched per run versus
-4.6 backend source files — so the majority of actual work sat on the side of the boundary the ring
-cannot see.
+4.6 backend source files — so the majority of actual work sat on the far side of a boundary the ring
+could not cross.
 
-Measured cause: **0 edges between backend and frontend** in the artifact. The generated client has
-343 nodes and 919 inbound edges from frontend callers, but no edge back to the backend route that
-produces the OpenAPI schema.
+Measured cause, stated precisely: the frontend **is** in the graph (1,133 nodes versus 809 backend,
+internally well connected, with 919 inbound edges into the generated client from frontend callers), but
+there are **0 edges crossing between backend and frontend in either direction**. graphify has no HTTP
+extractor: OpenAPI appears only as a generated-file *skip* marker, route nodes exist only for Dart and
+Razor navigation, and the TypeScript extractor models no `fetch`/`axios` calls. The absence is at the
+HTTP level, not the file level. See [`RC0.1-P3.md`](RC0.1-P3.md) and the derivable bridge chain in
+[`../../backlog/candidates/C17-structural-graph-evidence.md`](../../backlog/candidates/C17-structural-graph-evidence.md).
 
 ## Interpretation
 

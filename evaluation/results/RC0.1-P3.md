@@ -47,10 +47,13 @@ change requires no edits in the exposed files. Loosening a nullable field does n
 `conversation_import.py`, `account_export.py`, `dashboard.py` did not exist at the parent commit. A
 graph built before the work cannot predict files the work creates.
 
-**3. The frontend is a separate graph with no edge to the backend.** Backend AST extraction yields no
-edge from `backend/app/api/routes/conversations.py` to `frontend/src/routes/_layout/conversations.tsx`.
-Yet the frontend was a large share of the actual change (five files in P2-2; one in each of P1-A/B).
-The API contract boundary is invisible to per-language ASTs.
+**3. The frontend is extracted, but nothing links it to the backend.** The graph contains **1,133
+frontend nodes versus 809 backend nodes**, and frontend files are densely connected *within* their own
+island: `conversations.tsx` alone has 13 nodes and 54 outbound edges to sibling components.
+Cross-language edges, however, are **0 in both directions**. Tree-sitter reads
+`url: '/api/v1/conversations/'` as a string and `@router.get("/")` as a decorator, with no signal that
+they describe the same endpoint. This is a tool limitation, not a scoping choice: per-domain builds
+would produce two disconnected maps rather than one map with a gap.
 
 **4. Reverse traversal excludes the module itself.** Most runs edit the queried module, which is
 never in its own blast radius.
