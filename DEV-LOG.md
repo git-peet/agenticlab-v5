@@ -4229,3 +4229,15 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Decision:** the public payload repo stays without a LICENSE file. No external consumer exists, so the ambiguity is acceptable and the terms are not yet worth deciding.
 - **Revisit trigger:** the first time anyone other than the operator uses, forks, or asks to reuse the payload — or the first published release tag.
 - **Status:** closed, not open. Do not re-raise it until the trigger fires.
+
+
+### V5-20261201-121 — Defect found in V5.2.0: `test -e` exemption unreachable
+
+- **Recorded:** 2026-12-01T15:15:06+01:00
+- **Type:** Defect report against the stable payload (`c8c00c0` / `v5.2.0`)
+- **Found during:** first initialization of a fresh workspace (`FastAPI-Learn`), which is the worst place for it to appear.
+- **Symptom:** `/initialize-workspace` preflight blocks every `test -e` existence check against a knowledge path with "Shell access to AgenticLab knowledge, the private pending queue, and workspace capture policy is blocked." The agent falls back to `read` on paths and directories, distinguishing ENOENT from EISDIR, which works but breaks the stated "existence only" rule.
+- **Cause:** `prompts/system/initialize-workspace.md:64` explicitly permits a direct `test -e <exact path>`. `adapters/pi/knowledge-write-policy.mjs:104` defines the read-only verb set and **omits `test`**, so `shellCannotWrite` returns false, line 213's exception does not fire, and line 218's blanket `if (mentionsKnowledge) return true;` blocks the command. The read-only carve-out at line 238 is unreachable whenever the command mentions `AgenticLab/knowledge`, because line 218 short-circuits first.
+- **Fix (deferred):** add `"test"` and `"["` to `SHELL_CANNOT_WRITE_COMMANDS`; neither can write. Alternatively move the blanket `mentionsKnowledge` return below the token-level read-only carve-out. Either is small, but the payload is frozen at `v5.2.0`, so this requires a new revision.
+- **Impact:** cosmetic for correctness — the preflight resolves correctly — but it is first-run friction in every new workspace, and it invites the agent to improvise around a gate, which is the exact behaviour the payload exists to prevent.
+- **Status:** recorded, not fixed. Revisit when a payload revision is next opened for another reason.
