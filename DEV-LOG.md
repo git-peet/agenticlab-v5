@@ -4173,3 +4173,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Added to `PORT-INVENTORY.md`:** an explicit port test ("method may ship; instance may not", with four obligations and the `payload-static.mjs` backstop), a verified-as-ported table to prevent re-porting, and six C03 residual rows.
 - **Corollary recorded:** procedure content never ports; procedure anatomy may.
 - **Boundary:** documentation only; no payload change, no push authorized.
+
+
+### V5-20261201-116 — RC0.2 validation round: T1, T3, T4
+
+- **Recorded:** 2026-12-01T09:38:55+01:00
+- **Type:** Experiment round result
+- **Status:** round complete; no payload change; no port approved.
+- **T1 (trigger convention, isolated):** built a deterministic harness around the payload's exported `readKnowledge()`; compared 24 records without triggers against the same 24 with `Use when`/`Do not use when` added to 8, over 12 preregistered queries. Top-1 6/8 -> 7/8, top-3 6/8 -> 8/8, no false-positive change; one adjacent query moved rank 5 -> 1, another 4 -> 2. Discovered a real design constraint: the exclusion clause advertises vocabulary, so enumerating sibling domains makes a record compete for queries it excludes. Partial support; not enough alone to port.
+- **T3 (grep vs consumer list):** grep recall of break sites was **1.000** on every symbol tested (13, 1, 1, 0 files), with the graph returning supersets of indirect consumers that need no edit on a rename. C18's premise therefore fails for renames; the candidate was narrowed to behavioural contract change only.
+- **T4 (continuity):** not runnable; no interrupted task exists. Documentary finding instead: the payload has a plan->implement handoff artifact with no progress fields, deleted at completion, so mid-task resume is unsupported. C05 updated with the precise gap.
+- **T2 (card anatomy):** skipped. T1 showed the trigger line carries the signal; isolating red-flags/verification would need two sessions to test a sub-component with no remaining decision hanging on it.
+- **Docs:** added `RC0.2-T1.md`, `RC0.2-T3.md`, `RC0.2-T4.md` and their experiment data; narrowed C18; updated C05, C16, PORT-INVENTORY (two rows plus a cost-surface rule), and V5.2-STATUS.
+- **Boundary:** no payload change, no promotion, no tag, no publication.

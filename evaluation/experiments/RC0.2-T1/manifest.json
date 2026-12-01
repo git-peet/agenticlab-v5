@@ -1,0 +1,18 @@
+{
+  "experiment": "RC0.2-T1",
+  "title": "Trigger convention, isolated retrieval test",
+  "status": "preregistered",
+  "source_candidate": "V52-C16",
+  "port_row": "record-level trigger convention",
+  "payload": { "revision": "c8c00c0", "change_authorized": false },
+  "harness": { "entry": "readKnowledge", "module": "adapters/pi/knowledge-capture-core.mjs:1300", "model_calls": false },
+  "corpora": {
+    "A": "24 active AlphaProject records, unmodified",
+    "B": "same 24 records, triggers added to 8"
+  },
+  "queries": { "unambiguous": 4, "adjacent_ambiguous": 4, "negative": 4 },
+  "measures": ["top1_correct", "expected_in_top3", "negative_leakage", "ambiguous_wins", "rank_delta"],
+  "pass": ["B beats A on top-1 by >=2 with no new negative leakage", "or B resolves >=2 adjacent-ambiguous queries"],
+  "stop": ["no top-1 improvement", "increased negative leakage", "adjacent cluster displaces itself", "canonical workspace mutation required"],
+  "non_goals": ["promotions", "payload change", "model calls", "network", "database access"]
+}

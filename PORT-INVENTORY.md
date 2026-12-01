@@ -31,6 +31,11 @@ payload must stay generic. This file is the delta, and the decision record for i
 | `dev-only` | Tooling or evaluation outside the payload; **never ports** |
 | `not-portable` | Experiment-specific or host-specific; retained as record only |
 
+**Cost class matters as much as placement.** A line in `AGENTS.md` is paid by every workspace on every
+session; a line in `brain/*.md` is paid only when a record is authored or read; a prompt line is paid per
+workflow. The trigger convention, for example, is expensive in `AGENTS.md` and nearly free in `brain/`.
+Prefer the cheapest surface that still reaches the reader.
+
 ## Rules
 
 1. **`Port? No` is the default.** A row earns `Yes` only through a bounded port: apply to a disposable
@@ -77,9 +82,9 @@ the template with slots is contract guidance.
 | Record categories incl. `procedure` | payload | `payload-contract` | `brain/knowledge-contract.md:15`; adapter enum in `knowledge-capture-core.mjs:22` | **yes** | n/a | — |
 | Worked example required for procedures/conventions | payload | `payload-contract` | `brain/knowledge-contract.md:33` | **yes** | n/a | — |
 | Policy read triggers (`knowledgeReadTriggers`) | payload, default empty | `payload-code` | `adapters/pi/knowledge-write-policy.mjs:331`; gate at `knowledge-write-gate.mjs:64` | **yes** | n/a | — |
-| Record-level trigger convention (`Load when` / `Do not load when`) | AlphaProject record | `payload-contract` | RC0.1-P1b; RC0.1-P2 | **no** | **No** | a second task family reproduces the P1b gain; P2 re-run on a corpus that has triggers |
+| Record-level trigger convention (`Use when` / `Do not use when`) | AlphaProject record | `payload-contract` | RC0.2-T1: ranking 6/8 → 7/8 top-1, 6/8 → 8/8 top-3, no false-positive change; exclusion clauses attract queries | **no** | **No** | one more corpus reproduces the gain, and the exclusion-clause rule is written into the guidance |
 | Procedure-card anatomy (trigger, process, red flags, verification) | AlphaProject record | `payload-contract` | same as above; payload already requires the worked example | **partial** | **No** | same as above |
-| Contract-change surface check (C18) | concept only | `payload-contract` or `payload-prompt` | none — fires only on real contract-breaking work | **no** | **No** | the check must first surface a consumer the test suite missed, on real work |
+| Contract-change surface check (C18) | concept only | `payload-contract` or `payload-prompt` | RC0.2-T3: grep recall 1.000, so the **rename** case needs nothing; residual value is behavioural change only | **no** | **No** | evidence that agents miss *transitive* dependents on a behavioural change |
 | Structural graph tooling (C17) | `~/.local/bin/graphify` + `AgenticLab-tools` | `dev-only` | RC0.1-P3/P4/P5 | **no** | **No, never** | — |
 | Frontend bridge, `openapi` → client → callers (P6) | idea only | `dev-only` | chain verified derivable; not built | **no** | **No, never** | — |
 | `safe-validation-isolated-and-disposable` card content | AlphaProject record | `project-local` | RC0.1-P1/P1b | **no** | **never** | — |
@@ -90,6 +95,7 @@ the template with slots is contract guidance.
 | C03-A6 context-source selector | exp4 only | `payload-code` + prompt | deferred; prompt-only context selection shipped instead | **no** | **No** | only if real work shows inconsistent source selection |
 | C03-A11 validation-target discovery | exp4 only | `payload-prompt` | generic guidance only; no hardcoded test paths | **partial** | **No** | only on repeated real friction |
 | C03-A13 `c03-smoke-test.mjs` | payload working tree, **gitignored** | `dev-only` | tracked tests: 0; local file still hardcodes `/tmp/c03-test` | **no, not shipped** | **No** | make relocatable if the smoke test is ever reused |
+| Pi paths and adapter tool names inside `prompts/` and `brain/` | payload | `payload-prompt` / `payload-contract` | 15 `.pi/`, 5 `settings.json`, 6 adapter tool names | **yes, as debt** | **No** | only when a second host adapter is seriously considered; see the section below |
 
 ## Verified as already ported (C03 audit)
 
@@ -105,6 +111,24 @@ never re-ported:
 | Init bounding and handoff (`0dd5b7a`, `119705d`) | `prompts/system/initialize-workspace.md` — preview-only turn, no mutation, partial/complete-state handling |
 | Prompt-only context selection (`2e5c1b0`) | `prompts/delivery/plan.md:64`, `implement.md:22` — metric recorder plus stop rule, no selector |
 | Staging/metrics defaults (`ed6ecea`) | `config/knowledge-capture-policy.template.json` — both `true` |
+
+## Host coupling — known debt in the payload
+
+The payload separates host mechanics into `adapters/`, and its contract text is meant to be host-neutral.
+It isn't fully. Measured on `c8c00c0` across `brain/` and `prompts/`:
+
+| Token | Count | Verdict |
+|---|---:|---|
+| `/plan`, `/implement`, `/premortem`, `/initialize-workspace`, `/refresh-payload` | 35, 30, 11, 2, 3 | **acceptable** — these are the payload's own command contract; an adapter maps its host's surface onto them |
+| `.pi/`, `settings.json`, `adapters/pi` | 15, 5, 7 | **debt** — Pi paths inside prompt prose; a second host would read them as wrong |
+| `readKnowledgeRecords`, `recordContextSelectionMetric`, `triage/stage/promote/listPending/previewPending…` | 6, 2, and 1 each | **borderline** — names the adapter *contract* rather than a mechanism, so it survives a second host only if that host implements the same tool names |
+
+No file in the payload currently claims host-neutrality, so this is undocumented drift rather than a
+contradiction. It is recorded here so it is not rediscovered as a surprise.
+
+**Revisit trigger:** the first time a second host adapter is seriously considered. De-coupling order if
+that happens: `.pi/` paths in prompt prose first, adapter tool names second (behind a capability
+statement), command names last or never — they are the interface, not the coupling.
 
 ## Interaction worth watching
 

@@ -52,4 +52,11 @@ Before adding a record type, state who uses it, what decision/recovery it enable
 
 Use `DEV-LOG.md` for material V5 design/build history. The initial file-based evaluation workflow is defined in `evaluation/README.md`; `ALPHA-INIT-001` is preregistered for `/home/peet/Projects/V5-alpha-sandbox/`, and the package/setup-path preflight is complete. The user must confirm project identity, source/data boundaries, and execution scope before the initializer inspects project sources. Keep per-run raw/session artifacts local and record only an interpreted, privacy-minimized result in canonical V5 evaluation records. For Jev specifically, wait for C09's real-use trigger and explicit pilot selection before collecting calibration metrics. Do not build a metrics database or always-on collector. Add a project-work checkpoint only when a real task needs interruption/restart resilience; defer raw-session recall.
 
+**Round finding (RC0.2-T4):** the payload has a plan→implement *handoff* artifact, not a resume artifact.
+`prompts/delivery/checkpoint.md` carries intent and authorization — scope, validation commands, stop
+conditions, decisions — and has no field for progress, changed files, or next action; its lifecycle deletes
+it at completion. Mid-task resume is therefore unsupported, and recovery relies on git state plus re-reading
+the approved checkpoint and re-deriving progress. That is a gap in this candidate, not in the checkpoint,
+which was designed for a different job.
+
 The RC sufficiency review identified one possible bounded probe: deliberately interrupt a substantial task and test recovery from the existing checkpoint/log discipline, requiring fresh validation of source state and authorization. This is an evaluation path only; no new checkpoint mechanism is selected.

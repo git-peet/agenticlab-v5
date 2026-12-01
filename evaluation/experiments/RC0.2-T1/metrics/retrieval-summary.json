@@ -1,0 +1,23 @@
+{
+  "corpora": {
+    "corpus-A": {
+      "top1_correct": 6,
+      "expected_in_top3": 6,
+      "scored_queries": 8,
+      "ambiguous_wins": 2,
+      "ambiguous_total": 4,
+      "negative_leakage": 0,
+      "negative_total": 4
+    },
+    "corpus-B": {
+      "top1_correct": 7,
+      "expected_in_top3": 8,
+      "scored_queries": 8,
+      "ambiguous_wins": 3,
+      "ambiguous_total": 4,
+      "negative_leakage": 0,
+      "negative_total": 4
+    }
+  },
+  "queries": 12
+}

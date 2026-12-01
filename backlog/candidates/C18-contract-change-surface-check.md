@@ -12,27 +12,39 @@ related: [C06 procedures](C06-procedures-routines.md), [C16 external patterns](C
 
 ## Problem / value hypothesis
 
-When a change **breaks a contract** — a rename, a move, a delete, a signature change, a module split —
-the failure mode is silent. Locally correct, globally broken. Nothing in the current V5 contract prompts
-a consumer check: `/plan` selects scope, `/implement` writes inside approved paths, and gates verify
-*authority*, never *impact*.
+When a change **breaks a contract**, the failure mode is silent. Locally correct, globally broken.
+Nothing in the current V5 contract prompts a consumer check: `/plan` selects scope, `/implement` writes
+inside approved paths, and gates verify *authority*, never *impact*.
 
-Tests do not close this gap. Measured in RC0.1-P4: a definition-only rename aborted the suite at the
-first `ImportError` in `conftest.py`, enumerating **one** break site out of thirteen. Finding the rest
-is a fix-rerun loop.
+Three instruments were measured in this round, and the result narrows the problem substantially.
 
-Grep does not close it either. Grep has recall but poor precision — comments, strings, docs, and config
-all match — and it gives no transitive reach: a module used only through a helper never appears.
+**RC0.2-T3: grep already answers the rename case.** Across four symbols, `grep -rlE` found **every**
+break site — recall 1.000 for `random_lower_string` (13 files), `normalize_tag_names`,
+`ConversationSummary`, and `get_current_user`. For a rename the name is known, and a text search is
+complete and free.
 
-**Hypothesis:** a small, explicitly triggered check that enumerates consumers before a contract-breaking
-change reduces missed dependents, at negligible cost when it does not apply.
+**RC0.1-P4: tests are worse than grep here.** A definition-only rename aborted the suite at the first
+`ImportError` in `conftest.py`, enumerating one break site out of thirteen. Tests are the slow instrument,
+not the only one — but grep covers the same ground.
+
+**RC0.1-P5 / P4: the structural graph adds *reach*, not coverage.** It returned 17 files where grep found
+13, and 6 where grep found 1. Those extras are **indirect** consumers, reached through a helper. On a
+rename they need no edit. On a **behavioural** change they may.
+
+**Corrected hypothesis:** a consumer check earns its place only for **changes that alter behaviour without
+altering names** — semantics, required fields, ordering, side effects, error contracts. There, direct
+callers are greppable but incidental dependents are not, and "did I update every caller" is the wrong
+question.
+
+The rename/move/delete case is explicitly **not** covered by this candidate: grep suffices, and adding a
+procedure there would duplicate something agents already do reflexively.
 
 ## What the check is
 
 Not a tool. A *procedure with a trigger*:
 
-1. **Fire only on change kind**, never on phase: rename, move, delete, signature change, module split,
-   or removing code that may still have consumers.
+1. **Fire only on behavioural contract change**, never on phase and never on a bare rename: semantics,
+   required fields, ordering, side effects, error surfaces. A rename is answered by grep (RC0.2-T3).
 2. **Do not fire on additive work** — new files, new endpoints, new optional fields. Nothing breaks, and
    the check is pure ceremony.
 3. Produce a **consumer list** as evidence: direct importers/callers, plus indirect chains.
@@ -62,9 +74,14 @@ Recommended sequence if this is ever selected: **A + C first**, B only on eviden
 
 ## Supporting evidence
 
+- **RC0.2-T3**: grep recall of break sites was 1.000 on every symbol tested, so the rename case is
+  already served without any new mechanism.
 - **RC0.1-P4**: function rename — all 13 break sites found, plus four indirect consumers grep could not
   produce (`conftest.py` reaches the symbol through `authentication_token_from_email`). The suite
   enumerated one site and stopped.
+- **RC0.2-T1**: trigger-bearing applicability statements improved retrieval ranking (one query rank 5 → 1,
+  another 4 → 2) with no false-positive increase — relevant to how such a check would be *discovered*, and
+  to the exclusion-clause pitfall found there.
 - **RC0.1-P5**: a depth-1 bidirectional ring from the change entry point is a 10-file starting map,
   covering 0.63 of backend-source touch and 1.000 when work stays inside existing files.
 - **RC0.1-P4/corrected**: type aliases require a qualified identifier or grep; do not assume name-based

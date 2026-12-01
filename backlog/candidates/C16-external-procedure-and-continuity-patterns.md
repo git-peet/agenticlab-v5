@@ -51,6 +51,9 @@ contain compact ideas that may fit V5’s minimal boundary.
 | ID | Concept | Source | V5 fit | Disposition |
 |---|---|---|---|---|
 | A1 | Trigger-bearing descriptions: every procedure states `Use when ...` explicitly | agent-skills frontmatter | Add a precise trigger/load-when line to knowledge records or index entries; complements INDEX/MOC rather than replacing it | **RC0.1 prototype candidate** |
+
+
+**RC0.2-T1 (2026-12-01):** an isolated retrieval harness measured the convention with no model calls. Adding `Use when` / `Do not use when` to 8 of 24 records improved top-1 from 6/8 to 7/8 and top-3 from 6/8 to 8/8, with no false-positive change: one adjacent query moved from rank 5 to rank 1 and another from rank 4 to rank 2. It also exposed a design constraint — the exclusion clause advertises vocabulary, so enumerating sibling domains makes a record compete for queries it explicitly excludes. See [`../../evaluation/results/RC0.2-T1.md`](../../evaluation/results/RC0.2-T1.md).
 | A2 | Procedure card anatomy: Overview, When/When not, Process, Rationalizations, Red Flags, Verification | agent-skills `SKILL.md` | Universal format with workspace-local content; one procedure record, not a skill catalog; useful for C06 E1 | **RC0.1 prototype candidate** |
 | A3 | Evidence requirements in verification | agent-skills verification sections | Strengthen existing checkpoint validation entries and implementation logs under a strict friction budget | Adopt as authoring guidance; no mechanism |
 | A4 | Anti-rationalization and pressure cases | agent-skills rationalization tables and eval pressure prompts | Evaluate whether a procedure holds under “skip tests / no time / I’m authorized” prompts; evaluation-only, not runtime ceremony | Evaluation design only |
