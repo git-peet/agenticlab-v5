@@ -4186,3 +4186,16 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **T2 (card anatomy):** skipped. T1 showed the trigger line carries the signal; isolating red-flags/verification would need two sessions to test a sub-component with no remaining decision hanging on it.
 - **Docs:** added `RC0.2-T1.md`, `RC0.2-T3.md`, `RC0.2-T4.md` and their experiment data; narrowed C18; updated C05, C16, PORT-INVENTORY (two rows plus a cost-surface rule), and V5.2-STATUS.
 - **Boundary:** no payload change, no promotion, no tag, no publication.
+
+
+### V5-20261201-117 — Sandbox safety, promotion criteria, single entry point
+
+- **Recorded:** 2026-12-01T10:02:33+01:00
+- **Type:** Housekeeping and decision scaffolding
+- **Status:** complete; no payload change.
+- **Staging sandbox:** `/home/peet/Projects/C13-payload-stage` was on branch `c13-level1` carrying the **rejected** C13 query-shape commit, with its push URL pointing at `clean-payload` — so a mistaken push would have published rejected work. Reset to `stage/clean` at `c8c00c0` (clean tree, matches payload), push URL set to `DISABLED` so accidental pushes fail loudly, fetch URL left intact. `c13-level1` remains locally in both repos as the record of the negative result.
+- **Port mechanics** documented in `PORT-INVENTORY.md`: staging procedure, acceptance gate, diff review, explicit approval, then push from the payload repo only.
+- **Promotion criteria** added to `RELEASE.md`: four conditions for RC1 to become stable, and the two conditions that would park it. Until then, porting is decided row-by-row in the ledger.
+- **Drift audit:** AlphaProject's payload copy is byte-identical to `c8c00c0` across all 27 payload files; its policy differs only by workspace `project`/`scope`; `.pi` wiring is the standard five prompts plus one extension. Nothing in the workspace needs porting. One stray dev file (`adapters/pi/tests/c03-smoke-test.mjs`) is present but not payload-owned; noted, not actioned.
+- **Entry point:** `V5.2-STATUS.md` now opens with a three-paragraph state summary naming the single open decision, so the project can be picked up without reading candidate records.
+- **Boundary:** no payload change, no tag, no publication.

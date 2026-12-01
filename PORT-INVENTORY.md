@@ -148,6 +148,30 @@ intuition will be implemented twice with different behaviour.
 careful inventory pinned to payload `119705d` and scoped to C03. It is now **historical**. Its
 classification vocabulary is adopted here; its item list is superseded. Do not maintain two ledgers.
 
+## Port mechanics
+
+**Staging area:** `/home/peet/Projects/C13-payload-stage` — a clone of the payload repository.
+
+- Its **push URL is set to `DISABLED`**, so a mistaken `git push` fails loudly instead of publishing.
+  Do not re-enable it.
+- Its fetch URL still points at the real repository, so `git fetch` works.
+- Reset it to the baseline before every port:
+  `git -C ~/Projects/C13-payload-stage checkout -B stage/<name> origin/main`
+- Never port directly against `C03-clean-payload`.
+
+**Procedure**
+
+1. Reset the stage to `origin/main`; confirm `HEAD` matches the payload revision.
+2. Apply the change on the stage branch only.
+3. Run the release acceptance suite — it enforces static hygiene, genericity (no local identifiers or
+   absolute home paths), doc sync, and the external tool suites.
+4. Review the diff: intended files only, no project names, paths, or commands.
+5. Get explicit approval for the port itself.
+6. Push from `C03-clean-payload`, whose remote is intact. Publish the payload commit in the ledger row.
+
+**Known residue:** the rejected C13 query-shape branch `c13-level1` (`3b69eaa`) exists locally in both the
+stage and the payload repository. It was never pushed. Leave it; it is the record of a negative result.
+
 ## Maintenance
 
 Update this file when:

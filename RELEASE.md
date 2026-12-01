@@ -109,5 +109,22 @@ or an external announcement requires separate explicit approval.
 
 Pbis2 provided sustained real use and confirmed mechanism activation, but it did not produce a
 clearly bounded improvement comparison or a task-breaking failure. The RC label therefore remains.
-Stable promotion would require a comparison that shows measurable benefit, or a separate explicit
-release decision. Mechanism work without that evidence is not justified by RC1.
+
+Three further rounds (RC0.1's six probes, RC0.2's three tests, and the C03 port audit) added no mechanism
+that cleared the port bar. That is itself the current finding: the payload is sufficient for the work it
+is used for, and additional machinery does not justify its cost.
+
+### Promotion criteria
+
+RC1 becomes **stable** only when all of the following hold:
+
+1. a sustained period of real delivery work on this payload, not a bounded probe;
+2. no task-breaking gate event;
+3. at least one occasion where a payload mechanism demonstrably prevented a mistake — knowledge that was
+   used correctly, or a gate that caught something real;
+4. friction judged acceptable by the operator.
+
+RC1 is **parked** if sustained use shows no difference from plain agent use, or net added friction.
+
+Until one of those happens, no new mechanism is justified by this release, and porting is decided
+row-by-row in [`PORT-INVENTORY.md`](PORT-INVENTORY.md).
