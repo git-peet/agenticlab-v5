@@ -4221,3 +4221,11 @@ C02's currently implemented slices have meaningful delivery-workspace evidence, 
 - **Why local only:** `git-peet/clean-payload` is public, so a pushed tag is a public release name. That stays a separate decision; the local tag already gives an unmoving reference for verification.
 - **Open item:** the public payload has **no LICENSE file**. Whether the payload is meant to be reusable, and under what terms, is undecided. Recorded here so it is not discovered by a stranger first.
 - **Boundary:** no payload change, no tag push, no announcement.
+
+
+### V5-20261201-120 — LICENSE question deferred
+
+- **Recorded:** 2026-12-01T10:55:15+01:00
+- **Decision:** the public payload repo stays without a LICENSE file. No external consumer exists, so the ambiguity is acceptable and the terms are not yet worth deciding.
+- **Revisit trigger:** the first time anyone other than the operator uses, forks, or asks to reuse the payload — or the first published release tag.
+- **Status:** closed, not open. Do not re-raise it until the trigger fires.
