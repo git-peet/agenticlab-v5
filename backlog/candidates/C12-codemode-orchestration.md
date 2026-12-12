@@ -2,7 +2,7 @@
 
 **Status:** `candidate` — user-approved to preserve for future consideration; not selected for design or implementation
 
-**Implementation readiness:** **Not ready for adoption.** Pi 1.2.0 provides Codemode, but no V5 comparison or task-level benefit has been demonstrated, and the previously exercised Evershop host used Pi 1.1.0.
+**Implementation readiness:** **Not ready for adoption.** Pi provides Codemode (Pi 1.2.0 at the time of framing, Pi 1.10.0 as of 2026-12), but no V5 comparison or task-level benefit has been demonstrated, and the previously exercised Evershop host used Pi 1.1.0.
 
 **Parent:** [`../README.md`](../README.md) · [`../../V5.2-roadmap.md`](../../V5.2-roadmap.md) · related: [C03 context engineering](C03-context-engineering.md), [C08 runtime and adapters](C08-runtime-adapters.md), [C09 Jev decisions](C09-jev-decisions.md)
 
@@ -20,13 +20,14 @@ These are hypotheses. Codemode may reduce model-visible output or round trips wi
 
 ## Evidence and limits
 
-- The [official Pi Codemode documentation](https://pi.dev/docs/latest/codemode), corroborated against Pi 1.2.0's local `docs/codemode.md`, `docs/cli.md` (`Enable codemode`), `docs/settings.md` (`Tools`), and `docs/extensions.md` (`Tool exposure`), describes Codemode as a built-in, opt-in tool. The current local Pi binary is 1.2.0. It can be enabled for one invocation with `pi --tools +codemode` or through `defaultTools: ["+codemode"]`; neither has been configured for V5.
+- The [official Pi Codemode documentation](https://pi.dev/docs/latest/codemode), corroborated against Pi 1.2.0's local `docs/codemode.md`, `docs/cli.md` (`Enable codemode`), `docs/settings.md` (`Tools`), and `docs/extensions.md` (`Tool exposure`), describes Codemode as a built-in, opt-in tool. It can be enabled for one invocation with `pi --tools +codemode` or through `defaultTools: ["+codemode"]`; neither has been configured for V5.
+- **Version drift (2026-12):** the binary was Pi 1.2.0 when this candidate was framed and is now Pi 1.10.0. Pi 1.10.0 introduces a breaking change for **codemode extensions**: `reachesTools` returns no tools, and extensions must declare pending namespaces instead. No AgenticLab adapter declares codemode tool exposure, and the agent tools (`readKnowledgeRecords`, `stageKnowledgeCandidates`, `promoteKnowledgeCandidate`) register through the ordinary `pi.registerTool` path, so the payload is not affected today. It does change one precondition for this candidate: re-read the 1.10.0 codemode and extension-surface docs, and treat extension-provided tool visibility as something to establish, before testing whether the knowledge gate holds through nested calls.
 - Scripts run as JavaScript in a QuickJS sandbox without direct Node APIs, filesystem, network, or timers. External access is through Pi tools and the non-chat `models` API. Tool calls made by a script are real operations; calls completed before script failure are not rolled back.
 - Pi's tool-execution documentation says nested calls pass through the usual `tool_call` and `tool_result` handlers and carry `parentToolCallId`. This is promising for preserving host approval gates, but the V5 knowledge gate has not been behaviorally tested through Codemode calls.
 - V5 already has Pi-local, human-confirmed knowledge writes and bounded read instructions. Its two-phase knowledge-search contract filters metadata before body search because native grep may otherwise expose matched lines from ineligible records. Codemode could orchestrate that sequence, but scripts would still need exact scope, completeness, and error handling.
 - No V5 task has compared direct native-tool use against Codemode for correctness, quality, latency, context/tokens, actual tool-call volume, or approval interruptions. Availability and API capability are not evidence of AgenticLab benefit. Pi 1.1.0 was used in earlier Evershop smokes; compatibility there is unverified.
 
-**Evidence grade:** current Pi 1.2.0 documentation and installed CLI establish capability/availability only. Any V5 value, safety, cost, or performance claim remains untested.
+**Evidence grade:** installed-CLI and documentation evidence (Pi 1.2.0 when framed, 1.10.0 at the 2026-12 version refresh) establishes capability and availability only. Any V5 value, safety, cost, or performance claim remains untested.
 
 ## V5-shaped disposition
 
